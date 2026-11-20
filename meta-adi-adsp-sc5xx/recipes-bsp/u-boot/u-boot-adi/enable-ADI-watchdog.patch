@@ -1,19 +1,18 @@
-From 1b88676ed191b38bdcb8454bcfc05f688a097a86 Mon Sep 17 00:00:00 2001
+From f121d9a173ff5e2f166d41a4d5a3b2b15035752d Mon Sep 17 00:00:00 2001
 From: Caleb Ethridge <caleb.ethridge@analog.com>
 Date: Mon, 9 Feb 2026 10:23:58 -0500
 Subject: [PATCH] Enable watchdog patch
 
 Upstream-Status: Inappropriate [embedded specific]
-
 ---
  arch/arm/dts/sc5xx.dtsi | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/arch/arm/dts/sc5xx.dtsi b/arch/arm/dts/sc5xx.dtsi
-index 9d346ae62e0..8d687b19473 100644
+index b821deddda7..5ff6cd4fdc4 100644
 --- a/arch/arm/dts/sc5xx.dtsi
 +++ b/arch/arm/dts/sc5xx.dtsi
-@@ -163,7 +163,7 @@
+@@ -122,7 +122,7 @@
  					<0x31008000 0x1000>;
  			reg-names = "rcu", "sec", "wdt";
  			clock-names = "sclk0";
