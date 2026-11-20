@@ -1,3 +1,4 @@
+From 09fa2ceb529b6b561e23df6d36ed83d04da06612 Mon Sep 17 00:00:00 2001
 From: Utsav Agarwal <utsav.agarwal@analog.com>
 Date: Wed, 8 Nov 2023 15:59:46 +0000
 Subject: [PATCH] sc5xx: Add developer mode boot-mode override in SPL
@@ -20,14 +21,14 @@ enabling developer options" (Utsav Agarwal, 2023-11-08); the author and
 date above are taken from that commit. No upstream U-Boot commit id is
 recorded because the change was never submitted.
 ---
- arch/arm/mach-sc5xx/spl.c | 24 ++++++++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ arch/arm/mach-sc5xx/spl.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
 diff --git a/arch/arm/mach-sc5xx/spl.c b/arch/arm/mach-sc5xx/spl.c
-index 68e0310f5af..362263bdb0c 100644
+index 37fef14ed09..f21e5061b41 100644
 --- a/arch/arm/mach-sc5xx/spl.c
 +++ b/arch/arm/mach-sc5xx/spl.c
-@@ -21,6 +21,7 @@ static int adi_sf_default_cs = CONFIG_SF_DEFAULT_CS;
+@@ -25,6 +25,7 @@ static int adi_sf_default_cs = CONFIG_SF_DEFAULT_CS;
  static int adi_sf_default_speed = CONFIG_SF_DEFAULT_SPEED;
  
  u32 bmode;
@@ -35,7 +36,7 @@ index 68e0310f5af..362263bdb0c 100644
  
  int spl_start_uboot(void)
  {
-@@ -45,6 +46,18 @@ unsigned int spl_spi_get_default_cs(void)
+@@ -49,6 +50,18 @@ unsigned int spl_spi_get_default_cs(void)
  void board_boot_order(u32 *spl_boot_list)
  {
  	const char *bmodestring = sc5xx_get_boot_mode(&bmode);
@@ -54,7 +55,7 @@ index 68e0310f5af..362263bdb0c 100644
  
  	printf("ADI Boot Mode: 0x%x (%s)\n", bmode, bmodestring);
  
-@@ -54,6 +67,18 @@ void board_boot_order(u32 *spl_boot_list)
+@@ -58,6 +71,18 @@ void board_boot_order(u32 *spl_boot_list)
  	 */
  	spl_boot_list[0] = BOOT_DEVICE_BOOTROM;
  
