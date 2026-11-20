@@ -1,4 +1,4 @@
-From 336e11f2a8098268f0ab008ce4d45d8551128977 Mon Sep 17 00:00:00 2001
+From 14c1688a81df8edcb16ae3131ccbaa7d20bde8a5 Mon Sep 17 00:00:00 2001
 From: Caleb Ethridge <caleb.ethridge@analog.com>
 Date: Mon, 17 Aug 2026 09:55:29 -0400
 Subject: [PATCH] sc598: Relocate kernel offset and add update_uboot command
@@ -15,7 +15,7 @@ the partition to a safe size to accomodate these configurations.
  3 files changed, 29 insertions(+), 1 deletion(-)
 
 diff --git a/arch/arm/mach-sc5xx/soc.c b/arch/arm/mach-sc5xx/soc.c
-index 09978a5cf44..0a69e4f9d09 100644
+index 819982829c3..da3b755a220 100644
 --- a/arch/arm/mach-sc5xx/soc.c
 +++ b/arch/arm/mach-sc5xx/soc.c
 @@ -91,7 +91,16 @@ const char *sc5xx_get_boot_mode(u32 *bmode)
@@ -36,7 +36,7 @@ index 09978a5cf44..0a69e4f9d09 100644
  #if CONFIG_ADI_SPL_FORCE_BMODE != 0
  	/*
 diff --git a/board/adi/sc598-som-ezkit/sc598-som-ezkit.env b/board/adi/sc598-som-ezkit/sc598-som-ezkit.env
-index 4195b93823b..b0e625b231b 100644
+index 62a56f4e6dd..731184b57f1 100644
 --- a/board/adi/sc598-som-ezkit/sc598-som-ezkit.env
 +++ b/board/adi/sc598-som-ezkit/sc598-som-ezkit.env
 @@ -8,6 +8,12 @@ fdt_addr_r=CONFIG_SYS_LOAD_ADDR
@@ -53,10 +53,10 @@ index 4195b93823b..b0e625b231b 100644
  #define USE_SPI
  #define USE_OSPI
 diff --git a/include/env/adi/adi_boot.env b/include/env/adi/adi_boot.env
-index 6b5aae538dd..d423a502761 100644
+index f6352602a09..01aa457de8c 100644
 --- a/include/env/adi/adi_boot.env
 +++ b/include/env/adi/adi_boot.env
-@@ -21,8 +21,10 @@ initrd_high=0xffffffffffffffff
+@@ -22,7 +22,9 @@ initrd_high=0xffffffffffffffff
  #else
  initrd_high=0xffffffff
  #endif
@@ -67,8 +67,7 @@ index 6b5aae538dd..d423a502761 100644
  adi_image_offset=0x100000
  #else
  adi_image_offset=0xd0000
- #endif
-@@ -58,6 +58,17 @@ spiboot=run spiargs;
+@@ -57,6 +59,17 @@ spiboot=run spiargs;
  	sf probe ${sfdev};
  	sf read ${loadaddr} ${adi_image_offset} 0xf00000;
  	bootm ${loadaddr}

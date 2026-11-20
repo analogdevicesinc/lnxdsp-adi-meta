@@ -2,7 +2,7 @@ inherit adsp-sc5xx-compatible
 
 require u-boot-adi.inc
 
-SRCREV = "62a844b0132cb5c03671afcf2a99cc77ba9842a9"
+SRCREV = "5738c6c6e9b6db177b8a697768c474699210773e"
 
 UBOOT_INITIAL_ENV = ""
 
