@@ -16,16 +16,14 @@ configuration options, network information and settings, filesystem
 settings and more.
 
 Some Examples include: - The board’s IP address - can be set manually or
-by DHCP - Names of files used to boot the system - such as a fitimage,
-jffs2 filesystem, etc. - Commands to update various parts of the system,
-such as U-Boot, the fitImage, linux’s rootfs, etc. - Autoboot options,
+by DHCP - The boot commands, such as ``spiboot`` and ``nfsboot``, and the
+kernel arguments they pass - Autoboot options,
 such as the boot delay and key used to stop autoboot
 
-By default (on ADSP boards), a persistent copy of the environment is
-stored in the SPI Flash. This is loaded automatically on boot to
-populate the in-memory environment. If no valid environment is present
-in the flash - e.g. if the flash has been erased or corrupted - a
-default environment is loaded instead.
+On ADSP boards, U-Boot does not store the environment: it starts with the
+default environment built into U-Boot on every boot (``Loading Environment
+from nowhere... OK``). Changes made at the U-Boot prompt last until the next
+reset.
 
 More information on the environment, and many of the environment
 variables used by U-Boot, see `Environment
@@ -51,12 +49,9 @@ The basic commands are:
    ``name`` to their default values, or reset the entire environment if
    ``-a`` specified.
 
-   *Note: only modifies the in-memory copy - also run* ``saveenv`` *to
-   reset the persistent copy*
-
 -  ``env load`` and ``env save`` (alias ``saveenv``) - load/save the
-   environment from persistent storage - uses the SPI Flash on ADSP
-   boards.
+   environment from persistent storage. ADSP boards have none, so
+   ``saveenv`` prints ``Saving Environment to nowhere... not possible``.
 
 For a full command listing, see `env
 command <https://docs.u-boot.org/en/latest/usage/cmd/env.html>`__ in the
@@ -70,50 +65,27 @@ Using Environment Variables
 
 There are two main ways to use environment variables: - The ``run``
 command will execute the contents of a variable. For example, the
-``update_spi`` command is stored as an environment variable, so is
-executed using ``run update_spi``. - Using curly-brace notation,
-similarly to Unix shells. For example, ``tftpboot ${tftpserverip}`` will
-boot using the IP stored in ``tftpserverip`` as the server address.
+``spiboot`` command is stored as an environment variable, so is
+executed using ``run spiboot``. - Using curly-brace notation,
+similarly to Unix shells. For example, ``wget ${loadaddr}
+${serverip}:/fitImage`` will download the ``fitImage`` to the address
+stored in ``loadaddr``, from the server whose IP is stored in
+``serverip``.
 
 The Persistent Environment
 --------------------------
 
-By default, the environment is stored on the SPI Flash on ADSP boards.
-The default location varies by board:
-
-=================== ============
-Boards              Location
-=================== ============
-SC573, SC584, SC589 ``0xD0000``
-SC594, SC598-ezlite ``0x100000``
-SC598-ezkit         ``0x180000``
-=================== ============
-
-This is controlled by the config option ``CONFIG_ENV_OFFSET``, usually
-set in the defconfig file for the relevant board
-(e.g. ``configs/sc598-som-ezkit-spl_defconfig`` for the SC598, running
-without Falcon enabled). Modifying the ``CONFIG_ENV_OFFSET=...`` line in
-the relevant file will change where it is stored.
-
-**BEWARE** - the persistent environment is not updated when flashing
-U-Boot. Any changes previously made to the environment, either manually
-or by a U-Boot configuration option, may persist after updating U-Boot
-and cause unexpected behaviour. It is therefore recommended to reset the
-environment to the default after changing U-Boot configuration options,
-using:
-
-::
-
-   => env default -f -a
-   => env save
+The ADSP boards' U-Boot configurations do not set
+``CONFIG_ENV_IS_IN_SPI_FLASH`` or any other environment location, so U-Boot
+builds with ``CONFIG_ENV_IS_NOWHERE``: boot media are programmed from Linux,
+not from U-Boot. To change the environment permanently, change the default
+environment and rebuild U-Boot.
 
 The Default Environment
 -----------------------
 
-As previously described, when U-Boot is unable to load a valid
-environment from the persistent storage, it will load the default
-environment. This is defined by plain-text environment files in U-Boot’s
-source.
+As previously described, U-Boot loads the default environment on every
+boot. This is defined by plain-text environment files in U-Boot’s source.
 
 Values common to all ADSP boards, such as the boot commands, are defined in
 :git-u-boot:`adi_boot.env <adi-u-boot-2025.10.y:include/env/adi/adi_boot.env>`.
@@ -129,25 +101,32 @@ section.
 Setting Default Boot Method
 ----------------------------
 
-In order to change the default boot method (i.e., boot used by autoboot or
-executed after issuing ``boot`` within U-Boot shell), run the following within
-U-Boot:
+The default boot method (i.e., boot used by autoboot or executed after
+issuing ``boot`` within U-Boot shell) is set by ``CONFIG_BOOTCOMMAND`` in the
+board's U-Boot defconfig: ``run spiboot``, or ``run ramboot`` on the
+ADSP-SC573. To use another boot
+method until the next reset, run the following within U-Boot:
 
 .. code-block:: console
 
-   => setenv bootcmd <boot method>
-   => saveenv
+   => setenv bootcmd 'run <boot method>'
+   => boot
 
-Boot method can be set to the following:
+Boot method can be set to the following, where the board supports it:
 
 * ``spiboot``
+* ``ospiboot`` (ADSP-SC594, ADSP-SC598 EZ-KIT and ADSP-SC846)
+* ``nandboot`` (ADSP-SC846 EZ-KIT with SPI NAND)
 * ``ramboot``
 * ``nfsboot``
 * ``mmcboot``
-* ``usbboot``
+* ``usbboot`` (not ADSP-SC846)
 
 Important Notes
 ~~~~~~~~~~~~~~~
 
-* ``sfdev`` must be set when trying to boot with spiboot. Default QSPI usually requires sfdev to be ``2:1``
-* ``usbboot`` must be defined as per the USB boot guide prior to attempting boot with this method
+* ``spiboot`` and ``ospiboot`` select the flash to read from themselves, in
+  ``sfdev`` and ``ospidev``.
+* ``nfsboot`` and ``ramboot`` download the ``fitImage`` with ``wget``, from the
+  web server at ``serverip`` on port ``httpdstp`` (8000 by default). Run
+  ``dhcp``, or set ``ipaddr`` and ``serverip``, first.

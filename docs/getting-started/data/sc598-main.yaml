@@ -15,6 +15,7 @@ som_rev_select: true
 sdk_machine_note: true
 has_emmc_boot: true
 has_qspi_boot: true
+has_octal_spi: true
 has_sdcard_boot: true
 has_usb_boot: true
 s9x_usb: true
