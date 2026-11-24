@@ -32,7 +32,7 @@ check() {
 	done < <(grep -rnoE --include='*.rst' "$2" docs || true)
 }
 
-check "$linux_branch" 'adsp-[0-9.]+-y' "kernel branch should be $linux_branch"
+check "$linux_branch" 'adsp-[0-9.]+[-.]y[^ `<>:]*' "kernel branch should be $linux_branch"
 check "$linux_srcrev" ':git-linux:`[^`]*<[0-9a-f]{40}' \
 	"kernel SRCREV is $linux_srcrev; update it and re-check the #L anchors"
 check "$uboot_branch" 'adi-u-boot-[0-9.]+y' "U-Boot branch should be $uboot_branch"
