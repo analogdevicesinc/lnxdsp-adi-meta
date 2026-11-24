@@ -156,7 +156,9 @@ Overview
 After the system has booted the kernel and mounted the initramfs, the
 remoteproc driver is initialised. It first probes the cores, before loading
 default firmware (located in ``/lib/firmware``, both in the initramfs and in
-the normal root filesystem), normally ``adi_adsp_core<n>_fw.ldr``.
+the normal root filesystem), set by each core's ``firmware-name`` device tree
+property. By default this is ``adi/rpmsg_echo_sharc_core<n>.ldr``, or
+``adi/rpmsg_echo_sharc_core1.elf`` on the ADSP-SC846.
 
 The rpmsg interface is then brought online to enable communication with the
 cores, creating a communication channel for each core.
@@ -169,20 +171,22 @@ example usage, see the "Using Linux (remoteproc)" section in the
 In More Detail
 ^^^^^^^^^^^^^^
 
-- Initial bring-up occurs within the probe function of the ADI remoteproc driver - :git-linux:`adi_remoteproc_probe <067afc664698941a903b0b9bbe9496154a22e49e:drivers/remoteproc/adi_remoteproc.c#L801>`. This makes a number of calls to the core Linux remoteproc driver:
+- Initial bring-up occurs within the probe function of the ADI remoteproc driver - :git-linux:`adi_remoteproc_probe <ed9005670afde13ad84c84894a5b986708809f19:drivers/remoteproc/adi_remoteproc.c#L998>`. This makes a number of calls to the core Linux remoteproc driver:
 
-  - :git-linux:`rproc_alloc <067afc664698941a903b0b9bbe9496154a22e49e:drivers/remoteproc/remoteproc_core.c#L2464>` to allocate a remoteproc handle
-  - :git-linux:`rproc_add <067afc664698941a903b0b9bbe9496154a22e49e:drivers/remoteproc/remoteproc_core.c#L2290>` to register the device, which also calls :git-linux:`rproc_validate <067afc664698941a903b0b9bbe9496154a22e49e:drivers/remoteproc/remoteproc_core.c#L2233>` to ensure the device can be started by the driver.
+  - :git-linux:`devm_rproc_alloc <ed9005670afde13ad84c84894a5b986708809f19:drivers/remoteproc/remoteproc_core.c#L2628>` to allocate a remoteproc handle
+  - :git-linux:`rproc_add <ed9005670afde13ad84c84894a5b986708809f19:drivers/remoteproc/remoteproc_core.c#L2290>` to register the device, which also calls :git-linux:`rproc_validate <ed9005670afde13ad84c84894a5b986708809f19:drivers/remoteproc/remoteproc_core.c#L2233>` to ensure the device can be started by the driver.
 
     - e.g. if the device is offline and has no start function, ``rproc_validate`` will fail.
     - If this succeeds, ``<device name> is available`` is printed.
-    - Finally, :git-linux:`rproc_boot <067afc664698941a903b0b9bbe9496154a22e49e:drivers/remoteproc/remoteproc_core.c#L1909>` is triggered, and the core is powered up.
+    - Finally, :git-linux:`rproc_boot <ed9005670afde13ad84c84894a5b986708809f19:drivers/remoteproc/remoteproc_core.c#L1909>` is triggered, and the core is powered up.
 
-After ``rproc_boot``, firmware loading begins. ``adi_adsp_core<core n>_fw.ldr``
+After ``rproc_boot``, firmware loading begins. ``adi/rpmsg_echo_sharc_core<core n>.ldr``
 is loaded from the initramfs by
-:git-linux:`request_firmware <067afc664698941a903b0b9bbe9496154a22e49e:drivers/base/firmware_loader/main.c#L950>` (from Linux's generic firmware loader driver), then
-:git-linux:`rproc_start <067afc664698941a903b0b9bbe9496154a22e49e:drivers/remoteproc/remoteproc_core.c#L1267>` is called, passing the loaded firmware. The firmware is then
+:git-linux:`request_firmware <ed9005670afde13ad84c84894a5b986708809f19:drivers/base/firmware_loader/main.c#L950>` (from Linux's generic firmware loader driver), then
+:git-linux:`rproc_start <ed9005670afde13ad84c84894a5b986708809f19:drivers/remoteproc/remoteproc_core.c#L1267>` is called, passing the loaded firmware. The firmware is then
 loaded onto the core over DMA, using
-:git-linux:`ldr_load <067afc664698941a903b0b9bbe9496154a22e49e:drivers/remoteproc/adi_remoteproc.c#L235>`, as well as the resource table (which was loaded during probing).
+:git-linux:`ldr_load <ed9005670afde13ad84c84894a5b986708809f19:drivers/remoteproc/adi_remoteproc.c#L333>`, as well as the resource table (which was loaded during probing).
+ELF firmware, such as the ADSP-SC846 default, is loaded with
+:git-linux:`rproc_elf_load_segments <ed9005670afde13ad84c84894a5b986708809f19:drivers/remoteproc/remoteproc_elf_loader.c#L160>` instead.
 Finally, the core is reset and started, and begins running the default
 firmware.
