@@ -13,6 +13,7 @@ som_revision: true
 som_revision_default: SOM Rev B or later with EZkit Carrier
 sdk_machine_note: false
 has_qspi_boot: true
+has_octal_spi: true
 has_sdcard_boot: false
 has_usb_boot: true
 s9x_usb: true

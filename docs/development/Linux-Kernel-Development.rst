@@ -92,7 +92,7 @@ your newly compiled kernel:
    $mkdir new_fit_image
    $cd new_fit_image
    $cp <builddir>/tmp/deploy/images/adsp-sc598-som-ezkit/fit-image.its ./
-   $cp <builddir>/tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-ramdisk-adsp-sc598-som-ezkit.cpio.gz ./
+   $cp <builddir>/tmp/deploy/images/adsp-sc598-som-ezkit/adsp-sc5xx-ramdisk-adsp-sc598-som-ezkit.rootfs.cpio.gz ./
    $cp <kernel_builddir>/arch/arm64/boot/dts/adi/sc598-som-ezkit.dtb ./
    $cp <kernel_builddir>/arch/arm64/boot/Image.gz ./
    $mkimage -f fit-image.its fitImage

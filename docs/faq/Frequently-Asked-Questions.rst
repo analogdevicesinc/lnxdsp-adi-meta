@@ -235,26 +235,27 @@ Peripheral allocation is controlled through Linux device tree files, located in
 the kernel source at ``arch/arm/boot/dts`` (ARM) or ``arch/arm64/boot/dts/adi``
 (ARM64). Each platform has:
 
-* A family-level device tree (e.g., ``sc59x.dtsi``)
-* A board-specific device tree (e.g., ``sc594-som-ezkit.dts``)
+* A family-level device tree (e.g., ``sc57x.dtsi``)
+* A board-specific device tree (e.g., ``sc573-ezlite.dts``)
 
 Example: Default Configuration
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-Family-level device tree (``sc59x.dtsi``):
+Family-level device tree (``sc57x.dtsi``):
 
 .. code-block:: dts
 
    lp0: linkport@0 {
        compatible = "linkport0";
        interrupt-parent = <&gic>;
-       interrupts = <GIC_SPI 117 IRQ_TYPE_LEVEL_HIGH>,
-                    <GIC_SPI 118 IRQ_TYPE_LEVEL_HIGH>;
-       clock-div = <1>;
+       interrupts = <GIC_SPI 77 IRQ_TYPE_LEVEL_HIGH>,
+                    <GIC_SPI 78 IRQ_TYPE_LEVEL_HIGH>;
+       clock-div = <2>;
        status = "disabled";
    };
 
-Board-specific device tree (``sc594-som-ezkit.dts``) enables the peripheral:
+Board-specific device tree (``sc573-ezlite.dts``) enables the peripheral, with
+the pins described by the ``lp0_default`` group under ``&pinctrl``:
 
 .. code-block:: dts
 
@@ -279,34 +280,24 @@ in the board device tree:
 .. code-block:: dts
 
    &lp0 {
-       pinctrl-names = "default";
-       pinctrl-0 = <&lp0_default>;
        status = "disabled";
    };
 
-**Step 2:** Configure the pinmux for the peripheral using the ``icc``
-(inter-core communication) driver:
+**Step 2:** Have the pin controller claim the peripheral's pins itself, as a
+pinctrl hog, so that Linux configures the pinmux at boot even though no Linux
+driver uses the pins:
 
 .. code-block:: dts
 
-   &pinctrl0 {
-       icc {
-           icc_default: icc0@0 {
-               adi,group = "lp0grp";
-               adi,function = "lp0";
-           };
-       };
-   };
-
-**Step 3:** Apply the pinmux configuration through the ``icc`` driver:
-
-.. code-block:: dts
-
-   &icc0 {
+   &pinctrl {
        pinctrl-names = "default";
-       pinctrl-0 = <&icc_default>;
-       status = "okay";
+       pinctrl-0 = <&lp0_default>;
    };
+
+If the board device tree has no pin group for the peripheral, add one under
+``&pinctrl`` with the ``pinmux`` macros from
+``include/dt-bindings/pinctrl/adi,adsp-<soc>-pinctrl.h``, as the existing
+groups do.
 
 **Result:** Linux configures the pinmux at boot but doesn't access the
 peripheral. The SHARC core can use Linkport0 exclusively without interference.

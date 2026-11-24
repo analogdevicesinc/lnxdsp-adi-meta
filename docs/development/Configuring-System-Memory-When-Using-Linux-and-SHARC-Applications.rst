@@ -167,10 +167,8 @@ U-Boot
 
 All of L2 can be addressed directly from U-Boot and no specific allocation is
 necessary. To run U-Boot from L2 it is necessary to modify
-``CONFIG_SYS_TEXT_BASE`` in ``/include/configs/<BOARD>.h:doc:``. See `Altering
-the L3 allocation on ARM
-<Configuring-System-Memory-When-Using-Linux-and-SHARC-Applications>` for
-further instructions.
+``CONFIG_TEXT_BASE`` in the board's U-Boot defconfig. See `Altering the L3
+allocation on ARM`_ for further instructions.
 
 Linux
 ^^^^^
@@ -183,22 +181,22 @@ file will be named as ``<DEVICE_FAMILY>.dtsi`` so for SC584 it is
 
 .. code-block:: text
 
-   sram0: sram-icc@20080000 {
+   sram0: sram-icc@20084000 {
    	compatible = "mmio-sram";
    	#address-cells = <1>;
    	#size-cells = <1>;
-   	reg = <0x20080000 0x1000>;
-   	ranges = <0 0x20080000 0x1000>;
+   	reg = <0x20084000 0x4000>;
+   	ranges = <0 0x20084000 0x4000>; /* 16 KiB */
    };
 
 .. code-block:: text
 
-   sram1: sram-icc@20084000 {
+   sram1: sram-reserved@20088000 {
    	compatible = "mmio-sram";
    	#address-cells = <1>;
    	#size-cells = <1>;
-   	reg = <0x20084000 0x3B000>;
-   	ranges = <0 0x20084000 0x3B000>;
+   	reg = <0x20088000 0x18000>;
+   	ranges = <0 0x20088000 0x18000>; /* 96 KiB */
    };
 
 Due to virtual memory mapping in Linux it is necessary to specify which
@@ -246,30 +244,31 @@ U-Boot
 
 Part of U-Boot is an init sequence which sets up **DDR** for use. The DDR
 specific settings for a number of common parts are defined in
-``arch/arm/cpu/armv7/<DEVICE_FAMILY>/dmcinit.h``. Should a different DDR device
+``arch/arm/mach-sc5xx/init/dmcinit.h``. Should a different DDR device
 be required the settings for the device can be added to this file. Controlling
-the DDR3 allocation is done by adjusting ``CONFIG_SYS_SDRAM_BASE``,
-``CONFIG_SYS_SDRAM_SIZE`` and ``CONFIG_SYS_TEXT_BASE`` in
-``/include/configs/<BOARD>.h``. For the SC584-EZKIT configuration in
-``/include/configs/sc584-ezkit.h`` the defaults settings are:
+the DDR3 allocation is done by adjusting ``CFG_SYS_SDRAM_BASE`` and
+``CFG_SYS_SDRAM_SIZE`` in ``include/configs/<BOARD>.h``, and
+``CONFIG_TEXT_BASE`` in the board's defconfig. For the SC584-EZKIT
+configuration, ``include/configs/sc584-ezkit.h`` and the ``CONFIG_TEXT_BASE``
+default give:
 
 .. code-block:: text
 
-   #define CONFIG_SYS_SDRAM_BASE 89000000
-   #define CONFIG_SYS_SDRAM_SIZE 7000000
-   #define CONFIG_SYS_TEXT_BASE 89200000
+   #define CFG_SYS_SDRAM_BASE	0x89000000
+   #define CFG_SYS_SDRAM_SIZE	0x7000000
+   CONFIG_TEXT_BASE=0x89200000
 
 Adjusting the memory allocation of L3 for SC584-EZKIT such that all of it is
-available for U-Boot running on the ARM core requires ``CONFIG_SYS_SDRAM_BASE``
-to be set to ``0x80000000``, ``CONFIG_SYS_SDRAM_SIZE`` to be set to
-``0x10000000`` and ``CONFIG_SYS_TEXT_BASE`` to be set to ``0x80200000`` as
+available for U-Boot running on the ARM core requires ``CFG_SYS_SDRAM_BASE``
+to be set to ``0x80000000``, ``CFG_SYS_SDRAM_SIZE`` to be set to
+``0x10000000`` and ``CONFIG_TEXT_BASE`` to be set to ``0x80200000`` as
 shown below.
 
 .. code-block:: text
 
-   #define CONFIG_SYS_SDRAM_BASE 80000000
-   #define CONFIG_SYS_SDRAM_SIZE 10000000
-   #define CONFIG_SYS_TEXT_BASE 80200000
+   #define CFG_SYS_SDRAM_BASE	0x80000000
+   #define CFG_SYS_SDRAM_SIZE	0x10000000
+   CONFIG_TEXT_BASE=0x80200000
 
 Linux
 ^^^^^
@@ -306,9 +305,8 @@ installation folder (``SHARC\ldf\ADSP-SC584.ldf``)
 
 When building a compressed kernel it is furthermore necessary to change the
 address where the kernel is decompressed to. This is configured in
-``/arch/arm/mach-<DSP_FAMILY>/Makefile.boot``. Continuing with our SC584-EZKIT
-example, the file is ``/arch/arm/mach-sc58x/Makefile.boot`` and the relocation
-addresses are listed for each device type for the SC58X family. The addresses
+``/arch/arm/mach-sc5xx/Makefile.boot``, where the relocation addresses are
+listed for each board. The addresses
 for the ``CONFIG_MACH_SC584_EZKIT`` should be adjusted such that they match the
 desired start address, but the slight offsets must be retained as shown below.
 
