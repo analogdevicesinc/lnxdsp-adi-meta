@@ -46,7 +46,7 @@ jobs:
             build-sdk: false
             upload-artifacts: false
 
-    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci
+    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci-buildstats
     secrets:
       APP_CLIENT_ID: ${{ secrets.TOKEN_GENERATOR_APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.TOKEN_GENERATOR_APP_PRIVATE_KEY }}
