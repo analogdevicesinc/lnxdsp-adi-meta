@@ -58,6 +58,7 @@ jobs:
       image: ${{ matrix.image }}
       build-config-file: ${{ matrix.build-config-file || 'kas/adsp-sc5xx.yml' }}
       build-sdk: ${{ matrix.build-sdk }}
+      prefetch-sources: false
       upload-artifacts: ${{ matrix.upload-artifacts }}
 
   deploy_cloudsmith:
