@@ -60,6 +60,7 @@ jobs:
       build-sdk: ${{ matrix.build-sdk }}
       prefetch-sources: false
       upload-artifacts: ${{ matrix.upload-artifacts }}
+      build-sbom: ${{ matrix.upload-artifacts }}
 
   deploy_cloudsmith:
     needs: [build]
