@@ -1,4 +1,4 @@
-inherit core-image extrausers adsp-sc5xx-compatible adsp-fit-generation adsp-image-flash adsp-image-emmc adsp-image-nand adsp-image-usb
+inherit core-image extrausers adsp-sc5xx-compatible adsp-fit-generation adsp-image-flash adsp-image-emmc adsp-image-nand adsp-image-usb adsp-image-xspi
 
 SUMMARY = "Minimal image for Analog Devices ADSP-SC5xx boards"
 LICENSE = "MIT"
@@ -60,6 +60,7 @@ IMAGE_FSTYPES:append = "${@bb.utils.contains('ADSP_GENIMAGE_TYPES', 'flash', ' f
 IMAGE_FSTYPES:append = "${@bb.utils.contains('ADSP_GENIMAGE_TYPES', 'emmc', ' emmc', '', d)}"
 IMAGE_FSTYPES:append = "${@bb.utils.contains('ADSP_GENIMAGE_TYPES', 'nand', ' nand', '', d)}"
 IMAGE_FSTYPES:append = "${@bb.utils.contains('ADSP_GENIMAGE_TYPES', 'usb', ' usb', '', d)}"
+IMAGE_FSTYPES:append = "${@bb.utils.contains('ADSP_GENIMAGE_TYPES', 'xspi', ' xspi', '', d)}"
 
 # sc573-ezlite has limited SPI flash; the minimal image is too large for its
 # rootfs partition, so EROFS is only produced for the tiny image on that machine.
@@ -137,6 +138,11 @@ do_create_programming_images(){
     # Copy the whole SPI flash image
     if [ -f ${DEPLOY_DIR_IMAGE}/${IMAGE_BASENAME}-${MACHINE}.rootfs.flash ]; then
         cp ${DEPLOY_DIR_IMAGE}/${IMAGE_BASENAME}-${MACHINE}.rootfs.flash ${PROG_DIR}/flash.img
+    fi
+
+    # Copy the whole xSPI flash image
+    if [ -f ${DEPLOY_DIR_IMAGE}/${IMAGE_BASENAME}-${MACHINE}.rootfs.xspi ]; then
+        cp ${DEPLOY_DIR_IMAGE}/${IMAGE_BASENAME}-${MACHINE}.rootfs.xspi ${PROG_DIR}/xspi.img
     fi
 
     # Copy the whole USB image
