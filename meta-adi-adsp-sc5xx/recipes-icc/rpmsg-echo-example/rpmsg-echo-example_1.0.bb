@@ -1,18 +1,21 @@
 DESCRIPTION = "RPMsg-List Echo Example program for ADI"
 LICENSE = "CLOSED"
 
+INHIBIT_PACKAGE_STRIP = "1"
+INHIBIT_PACKAGE_DEBUG_SPLIT = "1"
+INHIBIT_SYSROOT_STRIP = "1"
+
+INSANE_SKIP:${PN} += "arch"
 S = "${UNPACKDIR}"
 
-# The echo firmware is built per machine. For the sc846 all we've got is
-# a copy of the sc598 SHARC+ image, which won't run on the SHARC-FX core -
-# it's the wrong ISA and just faults if you load it. So skip the firmware
-# on sc846 until theres a proper SHARC-FX build, but keep shipping the test
-# script like everywhere else.
-ECHO_FW = " file://echo_core1-${MACHINE}.ldr file://echo_core2-${MACHINE}.ldr"
-ECHO_FW:adsp-sc846-som-ezkit = ""
+ECHO_FW_EXT = "ldr"
+ECHO_FW_EXT:adsp-sc846-som-ezkit = "elf"
 
-ECHO_FW_FILES = " ${nonarch_base_libdir}/firmware/adi_adsp_core1_fw.ldr ${nonarch_base_libdir}/firmware/adi_adsp_core2_fw.ldr"
-ECHO_FW_FILES:adsp-sc846-som-ezkit = ""
+ECHO_FW = " file://echo_core1-${MACHINE}.${ECHO_FW_EXT} file://echo_core2-${MACHINE}.${ECHO_FW_EXT}"
+ECHO_FW:adsp-sc846-som-ezkit = " file://echo_core1-${MACHINE}.${ECHO_FW_EXT}"
+
+ECHO_FW_FILES = " ${nonarch_base_libdir}/firmware/adi/rpmsg_echo_sharc_core1.${ECHO_FW_EXT} ${nonarch_base_libdir}/firmware/adi/rpmsg_echo_sharc_core2.${ECHO_FW_EXT}"
+ECHO_FW_FILES:adsp-sc846-som-ezkit = " ${nonarch_base_libdir}/firmware/adi/rpmsg_echo_sharc_core1.${ECHO_FW_EXT}"
 
 SRC_URI += " \
 	${ECHO_FW} \
@@ -24,9 +27,12 @@ do_install() {
 	install -m 0755 ${UNPACKDIR}/test_rpmsg_echo.sh ${D}${bindir}
 
 	if [ -n "${ECHO_FW}" ]; then
-		install -m 0755 -d ${D}${nonarch_base_libdir}/firmware
-		install -m 0755 ${UNPACKDIR}/echo_core1-${MACHINE}.ldr ${D}${nonarch_base_libdir}/firmware/adi_adsp_core1_fw.ldr
-		install -m 0755 ${UNPACKDIR}/echo_core2-${MACHINE}.ldr ${D}${nonarch_base_libdir}/firmware/adi_adsp_core2_fw.ldr
+		install -m 0755 -d ${D}${nonarch_base_libdir}/firmware/adi
+		install -m 0755 ${UNPACKDIR}/echo_core1-${MACHINE}.${ECHO_FW_EXT} ${D}${nonarch_base_libdir}/firmware/adi/rpmsg_echo_sharc_core1.${ECHO_FW_EXT}
+		if [ -e "${UNPACKDIR}/echo_core2-${MACHINE}.${ECHO_FW_EXT}" ]
+		then
+			install -m 0755 ${UNPACKDIR}/echo_core2-${MACHINE}.${ECHO_FW_EXT} ${D}${nonarch_base_libdir}/firmware/adi/rpmsg_echo_sharc_core2.${ECHO_FW_EXT}
+		fi
 	fi
 }
 
