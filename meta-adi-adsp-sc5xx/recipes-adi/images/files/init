@@ -11,7 +11,12 @@ BITP_RCU_STAT_BMODE=8
 BITM_RCU_STAT_BMODE=0x00000F00
 SPI_BMODE=1 #SPI Master Boot
 
-# Boot flash partitions, linked by udev. The musl tiny image runs no device
+FW=/usr/firmware
+
+# rootfs.ubi is built for flashes with 64K eraseblocks (ADSP_ROOTFS_UBINIZE_ARGS)
+UBI_PEB_SIZE=65536
+
+# Flash partitions, linked by udev. The musl tiny image runs no device
 # manager, so create the same links there.
 MTD=/dev/mtd/by-name
 if [ ! -d $MTD ]; then
@@ -23,168 +28,198 @@ if [ ! -d $MTD ]; then
   done
 fi
 
-echo
-echo "======== SPI Flash Installer ========"
-echo "Install U-Boot to SPI Flash"
-echo
-echo "This will erase and program SPI flash."
-printf "Continue? [y/i/N]:"
+# confirm <question>: ask a [y/N] question
+confirm() {
+  printf "%s [y/N]: " "$1"
+  read -r ans
+  [ "$ans" = "y" ] || [ "$ans" = "Y" ]
+}
 
-read -r ans
+# mtd_attr <partition> <attribute>: a sysfs attribute of a flash partition
+mtd_attr() {
+  dev=$(readlink -f "$MTD/$1")
+  cat "/sys/class/mtd/${dev##*/}/$2"
+}
 
-case "$ans" in
-  i|I)
-    echo "Interactive SPI flash programming..."
-    echo
+# whole_flash <partition>: the MTD device of the whole flash a partition is
+# on, which the kernel creates with CONFIG_MTD_PARTITIONED_MASTER
+whole_flash() {
+  dev=$(readlink -f "$MTD/$1")
+  flash=$(readlink -f "/sys/class/mtd/${dev##*/}")
+  flash=${flash%/*}
+  flash=${flash##*/}
+  case "$flash" in
+    mtd[0-9]*) echo "/dev/$flash" ;;
+  esac
+}
 
-    # U-Boot SPL
-    printf "Install U-Boot SPL to the u-boot-spl partition? [y/N]: "
-    read -r spl_ans
-    if [ "$spl_ans" = "y" ] || [ "$spl_ans" = "Y" ]; then
-      echo "Installing U-boot SPL..."
-      flash_erase $MTD/u-boot-spl 0 0
-      flashcp /usr/firmware/u-boot-spl.ldr $MTD/u-boot-spl
-    fi
+# write_part <partition> <file>: erase a flash partition and write a file to it
+write_part() {
+  echo "Writing $2 to the $1 partition..."
+  flash_erase "$MTD/$1" 0 0 > /dev/null
+  flashcp "$FW/$2" "$MTD/$1"
+}
 
-    # U-Boot
-    printf "Install U-Boot to the u-boot partition? [y/N]: "
-    read -r uboot_ans
-    if [ "$uboot_ans" = "y" ] || [ "$uboot_ans" = "Y" ]; then
-      echo "Installing U-boot..."
-      flash_erase $MTD/u-boot 0 0
-      flashcp /usr/firmware/u-boot.ldr $MTD/u-boot
-    fi
-
-    # Linux kernel
-    printf "Install Linux kernel (fitImage) to the kernel partition? [y/N]: "
-    read -r kernel_ans
-    if [ "$kernel_ans" = "y" ] || [ "$kernel_ans" = "Y" ]; then
-      echo "Installing Linux kernel..."
-      flash_erase $MTD/kernel 0 0
-      flashcp /usr/firmware/fitImage $MTD/kernel
-    fi
-
-    # Rootfs
-    printf "Install rootfs to the rootfs partition? [y/N]: "
-    read -r rootfs_ans
-    if [ "$rootfs_ans" = "y" ] || [ "$rootfs_ans" = "Y" ]; then
-      echo "Writing rootfs UBI image to the rootfs partition..."
-      ubiformat $MTD/rootfs -f /usr/firmware/rootfs.ubi -y > /dev/null
-    fi
-
-    sync
-    echo "Interactive SPI install complete"
-    ;;
-  y|Y)
-    echo "Installing to SPI flash..."
-
-    echo "Installing U-boot SPL..."
-    flash_erase $MTD/u-boot-spl 0 0
-    flashcp /usr/firmware/u-boot-spl.ldr $MTD/u-boot-spl
-
-    echo "Installing U-boot..."
-    flash_erase $MTD/u-boot 0 0
-    flashcp /usr/firmware/u-boot.ldr $MTD/u-boot
-
-    echo "Installing Linux kernel"
-    flash_erase $MTD/kernel 0 0
-    flashcp /usr/firmware/fitImage $MTD/kernel
-
-    echo "Writing rootfs UBI image to the rootfs partition..."
-    ubiformat $MTD/rootfs -f /usr/firmware/rootfs.ubi -y > /dev/null
-
-    sync
-    echo "SPI install complete"
-    ;;
-  *)
-    echo "Skipping SPI install"
-    ;;
-esac
-
-echo
-echo "======== Emmc Installer ========"
-
-MACHINE_MODEL=$(cat /proc/device-tree/model 2>/dev/null | tr -d '\0' || echo "unknown")
-case "$MACHINE_MODEL" in
-  *"SC598"*|*"SC84X"*)
-    echo "Install U-Boot to EMMC"
-    echo
-    echo "This will erase and program EMMC."
-    printf "Continue? [y/N]: "
-
-    read -r ans
-
-    case "$ROOT_DEV" in
-      /dev/mmcblk0*)
-        echo "The root filesystem is mounted from the eMMC."
-        echo "Boot from NFS or the SPI flash to program the eMMC."
-        ans=n
-        ;;
-    esac
-
-    case "$ans" in
-      y|Y)
-        echo "Installing to EMMC..."
-
-        # emmc.img holds U-Boot SPL and U-Boot, partition 1 with the
-        # fitImage and partition 2 with the rootfs
-        echo "Writing emmc.img to the eMMC..."
-        dd if=/usr/firmware/emmc.img of=/dev/mmcblk0 bs=64K conv=fsync
-
-        sync
-        echo "EMMC install complete"
-        ;;
-      *)
-        echo "Skipping EMMC install"
-        ;;
-    esac
-    ;;
-  *)
-    echo "eMMC programming is only supported on adsp-sc598-som-ezkit, adsp-sc598-som-ezlite and adsp-sc846-som-ezkit machines."
-    echo "Current machine: $MACHINE_MODEL"
-    echo "Skipping eMMC installer."
-    ;;
-esac
-
-if [ -f /usr/firmware/nand.img ]; then
-  echo
-  echo "======== NAND Installer ========"
-
-  # The carrier xSPI1 flash is a NOR or a NAND, depending on the board
-  NAND_TYPE=
-  if [ -e $MTD/xspi1-data ]; then
-    NAND_MTD=$(readlink $MTD/xspi1-data)
-    NAND_TYPE=$(cat "/sys/class/mtd/${NAND_MTD##*/}/type")
+# write_rootfs <partition>: write rootfs.ubi to a flash partition, if the
+# partition can hold it
+write_rootfs() {
+  size=$(wc -c < "$FW/rootfs.ubi")
+  if [ "$(mtd_attr "$1" erasesize)" != "$UBI_PEB_SIZE" ]; then
+    echo "rootfs.ubi is built for $UBI_PEB_SIZE byte eraseblocks, unlike the $1 partition, skipping it."
+  elif [ "$size" -gt "$(mtd_attr "$1" size)" ]; then
+    echo "rootfs.ubi ($size bytes) is larger than the $1 partition, skipping it."
+  else
+    echo "Writing rootfs.ubi to the $1 partition..."
+    ubiformat "$MTD/$1" -f "$FW/rootfs.ubi" -y > /dev/null
   fi
+}
 
-  case "$NAND_TYPE" in
-    *nand)
-      echo "Install nand.img to the xspi1-data NAND"
+if [ -e $MTD/u-boot-spl ]; then
+  echo
+  echo "======== SPI Flash Installer ========"
+  echo "Install U-Boot to SPI Flash"
+  echo
+  echo "This will erase and program SPI flash."
+  printf "Continue? [y/i/N]:"
+
+  read -r ans
+
+  case "$ans" in
+    i|I)
+      echo "Interactive SPI flash programming..."
       echo
-      echo "This will erase and program the NAND."
-      printf "Continue? [y/N]: "
 
-      read -r ans
+      if confirm "Install U-Boot SPL to the u-boot-spl partition?"; then
+        write_part u-boot-spl u-boot-spl.ldr
+      fi
 
-      case "$ans" in
-        y|Y)
-          echo "Writing nand.img to the NAND..."
-          ubiformat $MTD/xspi1-data -f /usr/firmware/nand.img -y > /dev/null
-          sync
-          echo "NAND install complete"
-          ;;
-        *)
-          echo "Skipping NAND install"
-          ;;
-      esac
+      if confirm "Install U-Boot to the u-boot partition?"; then
+        write_part u-boot u-boot.ldr
+      fi
+
+      if confirm "Install Linux kernel (fitImage) to the kernel partition?"; then
+        write_part kernel fitImage
+      fi
+
+      if confirm "Install rootfs to the rootfs partition?"; then
+        write_rootfs rootfs
+      fi
+
+      sync
+      echo "Interactive SPI install complete"
+      ;;
+    y|Y)
+      echo "Installing to SPI flash..."
+
+      # flash.img holds the whole SPI flash: U-Boot SPL, U-Boot, the
+      # fitImage and rootfs.ubi, at the offsets of their partitions
+      flash=$(whole_flash u-boot-spl)
+      if [ -f $FW/flash.img ] && [ -n "$flash" ]; then
+        echo "Writing flash.img to the whole SPI flash, $flash. This takes a few minutes..."
+        flashcp $FW/flash.img "$flash"
+      else
+        write_part u-boot-spl u-boot-spl.ldr
+        write_part u-boot u-boot.ldr
+        write_part kernel fitImage
+        write_rootfs rootfs
+      fi
+
+      sync
+      echo "SPI install complete"
       ;;
     *)
-      echo "The xspi1-data flash isn't a NAND, skipping the NAND installer."
+      echo "Skipping SPI install"
       ;;
   esac
 fi
 
-if [ -f /usr/firmware/usb.img ]; then
+for loc in som carrier; do
+  [ -e "$MTD/$loc-u-boot-spl" ] || continue
+
+  case "$loc" in
+    som) where="SOM" ;;
+    carrier) where="carrier" ;;
+  esac
+
+  echo
+  echo "======== $where Octal SPI Flash Installer ========"
+  echo "Install U-Boot, the kernel and the rootfs to the $where octal SPI flash"
+  echo
+  echo "This will erase and program the $loc-u-boot-spl, $loc-u-boot,"
+  echo "$loc-kernel and $loc-rootfs partitions."
+  printf "Continue? [y/N]: "
+
+  read -r ans
+
+  case "$ans" in
+    y|Y)
+      echo "Installing to the $where octal SPI flash..."
+      write_part "$loc-u-boot-spl" u-boot-spl.ldr
+      write_part "$loc-u-boot" u-boot.ldr
+      write_part "$loc-kernel" fitImage
+      write_rootfs "$loc-rootfs"
+      sync
+      echo "$where octal SPI flash install complete"
+      ;;
+    *)
+      echo "Skipping $where octal SPI flash install"
+      ;;
+  esac
+done
+
+if [ -f $FW/emmc.img ] && [ -b /dev/mmcblk0 ]; then
+  echo
+  echo "======== Emmc Installer ========"
+  echo "Install U-Boot to EMMC"
+  echo
+  echo "This will erase and program EMMC."
+  printf "Continue? [y/N]: "
+
+  read -r ans
+
+  case "$ans" in
+    y|Y)
+      echo "Installing to EMMC..."
+
+      # emmc.img holds U-Boot SPL and U-Boot, partition 1 with the
+      # fitImage and partition 2 with the rootfs
+      echo "Writing emmc.img to the eMMC..."
+      dd if=$FW/emmc.img of=/dev/mmcblk0 bs=64K conv=fsync
+
+      sync
+      echo "EMMC install complete"
+      ;;
+    *)
+      echo "Skipping EMMC install"
+      ;;
+  esac
+fi
+
+# The SPI NAND some ADSP-SC846 EZ-KIT carriers have instead of the xSPI1 NOR
+if [ -f $FW/nand.img ] && [ -e $MTD/carrier-nand ]; then
+  echo
+  echo "======== NAND Installer ========"
+  echo "Install nand.img to the carrier-nand NAND"
+  echo
+  echo "This will erase and program the NAND."
+  printf "Continue? [y/N]: "
+
+  read -r ans
+
+  case "$ans" in
+    y|Y)
+      echo "Writing nand.img to the NAND..."
+      ubiformat $MTD/carrier-nand -f $FW/nand.img -y > /dev/null
+      sync
+      echo "NAND install complete"
+      ;;
+    *)
+      echo "Skipping NAND install"
+      ;;
+  esac
+fi
+
+if [ -f $FW/usb.img ]; then
   echo
   echo "======== USB Installer ========"
   echo
@@ -200,7 +235,7 @@ if [ -f /usr/firmware/usb.img ]; then
       # usb.img holds partition 1 with the fitImage and partition 2 with
       # the rootfs
       echo "Writing usb.img to the USB..."
-      dd if=/usr/firmware/usb.img of=/dev/sda bs=64K conv=fsync
+      dd if=$FW/usb.img of=/dev/sda bs=64K conv=fsync
 
       sync
       echo "USB install complete"
