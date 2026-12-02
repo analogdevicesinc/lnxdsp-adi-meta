@@ -16,6 +16,10 @@ FW=/usr/firmware
 # rootfs.ubi is built for flashes with 64K eraseblocks (ADSP_ROOTFS_UBINIZE_ARGS)
 UBI_PEB_SIZE=65536
 
+# xspi.img holds a whole octal SPI flash, with the rootfs UBI built for its 128K
+# eraseblocks (files/genimage/<board>/xspi.cfg)
+XSPI_PEB_SIZE=131072
+
 # Flash partitions, linked by udev. The musl tiny image runs no device
 # manager, so create the same links there.
 MTD=/dev/mtd/by-name
@@ -51,6 +55,14 @@ whole_flash() {
   case "$flash" in
     mtd[0-9]*) echo "/dev/$flash" ;;
   esac
+}
+
+# xspi_fits <flash>: whether xspi.img fits in the whole octal SPI flash, and
+# its rootfs UBI suits the eraseblocks of the flash
+xspi_fits() {
+  sysfs=/sys/class/mtd/${1##*/}
+  [ "$(wc -c < $FW/xspi.img)" -le "$(cat "$sysfs/size")" ] &&
+    [ "$(cat "$sysfs/erasesize")" = "$XSPI_PEB_SIZE" ]
 }
 
 # write_part <partition> <file>: erase a flash partition and write a file to it
@@ -160,10 +172,19 @@ for loc in som carrier; do
   case "$ans" in
     y|Y)
       echo "Installing to the $where octal SPI flash..."
-      write_part "$loc-u-boot-spl" u-boot-spl.ldr
-      write_part "$loc-u-boot" u-boot.ldr
-      write_part "$loc-kernel" fitImage
-      write_rootfs "$loc-rootfs"
+
+      # xspi.img holds the whole octal SPI flash: U-Boot SPL, U-Boot, the
+      # fitImage and the rootfs UBI, at the offsets of their partitions
+      flash=$(whole_flash "$loc-u-boot-spl")
+      if [ -f $FW/xspi.img ] && [ -n "$flash" ] && xspi_fits "$flash"; then
+        echo "Writing xspi.img to the whole $where octal SPI flash, $flash..."
+        flashcp $FW/xspi.img "$flash"
+      else
+        write_part "$loc-u-boot-spl" u-boot-spl.ldr
+        write_part "$loc-u-boot" u-boot.ldr
+        write_part "$loc-kernel" fitImage
+        write_rootfs "$loc-rootfs"
+      fi
       sync
       echo "$where octal SPI flash install complete"
       ;;
