@@ -1,7 +1,7 @@
-state.sc5xxasoccard {
+state.sound {
 	control.1 {
 		iface MIXER
-		name 'Digital Capture Volume'
+		name 'CODEC Digital Capture Volume'
 		value.0 255
 		value.1 255
 		comment {
@@ -17,7 +17,7 @@ state.sc5xxasoccard {
 	}
 	control.2 {
 		iface MIXER
-		name 'Digital Playback Volume'
+		name 'CODEC Digital Playback Volume'
 		value.0 255
 		value.1 255
 		comment {
@@ -33,7 +33,7 @@ state.sc5xxasoccard {
 	}
 	control.3 {
 		iface MIXER
-		name 'ADC High Pass Filter Switch'
+		name 'CODEC ADC High Pass Filter Switch'
 		value false
 		comment {
 			access 'read write'
@@ -43,7 +43,7 @@ state.sc5xxasoccard {
 	}
 	control.4 {
 		iface MIXER
-		name 'Playback De-emphasis Switch'
+		name 'CODEC Playback De-emphasis Switch'
 		value false
 		comment {
 			access 'read write'
@@ -53,7 +53,7 @@ state.sc5xxasoccard {
 	}
 	control.5 {
 		iface MIXER
-		name 'Capture Boost'
+		name 'CODEC Capture Boost'
 		value 'Normal operation'
 		comment {
 			access 'read write'
@@ -67,7 +67,7 @@ state.sc5xxasoccard {
 	}
 	control.6 {
 		iface MIXER
-		name 'Mic Bias Mode'
+		name 'CODEC Mic Bias Mode'
 		value 'Normal operation'
 		comment {
 			access 'read write'
@@ -79,7 +79,7 @@ state.sc5xxasoccard {
 	}
 	control.7 {
 		iface MIXER
-		name 'Input 1 Capture Volume'
+		name 'CODEC Input 1 Capture Volume'
 		value 7
 		comment {
 			access 'read write'
@@ -93,7 +93,7 @@ state.sc5xxasoccard {
 	}
 	control.8 {
 		iface MIXER
-		name 'Input 2 Capture Volume'
+		name 'CODEC Input 2 Capture Volume'
 		value 7
 		comment {
 			access 'read write'
@@ -107,7 +107,7 @@ state.sc5xxasoccard {
 	}
 	control.9 {
 		iface MIXER
-		name 'Input 3 Capture Volume'
+		name 'CODEC Input 3 Capture Volume'
 		value 7
 		comment {
 			access 'read write'
@@ -121,7 +121,7 @@ state.sc5xxasoccard {
 	}
 	control.10 {
 		iface MIXER
-		name 'Input 4 Capture Volume'
+		name 'CODEC Input 4 Capture Volume'
 		value 7
 		comment {
 			access 'read write'
@@ -135,7 +135,7 @@ state.sc5xxasoccard {
 	}
 	control.11 {
 		iface MIXER
-		name 'Mono Playback Volume'
+		name 'CODEC Mono Playback Volume'
 		value 0
 		comment {
 			access 'read write'
@@ -149,7 +149,7 @@ state.sc5xxasoccard {
 	}
 	control.12 {
 		iface MIXER
-		name 'Mono Playback Switch'
+		name 'CODEC Mono Playback Switch'
 		value false
 		comment {
 			access 'read write'
@@ -159,7 +159,7 @@ state.sc5xxasoccard {
 	}
 	control.13 {
 		iface MIXER
-		name 'Aux Capture Volume'
+		name 'CODEC Aux Capture Volume'
 		value.0 0
 		value.1 0
 		comment {
@@ -175,7 +175,7 @@ state.sc5xxasoccard {
 	}
 	control.14 {
 		iface MIXER
-		name 'Headphone Playback Volume'
+		name 'CODEC Headphone Playback Volume'
 		value.0 55
 		value.1 55
 		comment {
@@ -191,7 +191,7 @@ state.sc5xxasoccard {
 	}
 	control.15 {
 		iface MIXER
-		name 'Headphone Playback Switch'
+		name 'CODEC Headphone Playback Switch'
 		value.0 true
 		value.1 true
 		comment {
@@ -202,7 +202,7 @@ state.sc5xxasoccard {
 	}
 	control.16 {
 		iface MIXER
-		name 'Lineout Playback Volume'
+		name 'CODEC Lineout Playback Volume'
 		value.0 55
 		value.1 55
 		comment {
@@ -218,7 +218,7 @@ state.sc5xxasoccard {
 	}
 	control.17 {
 		iface MIXER
-		name 'Lineout Playback Switch'
+		name 'CODEC Lineout Playback Switch'
 		value.0 true
 		value.1 true
 		comment {
@@ -229,7 +229,7 @@ state.sc5xxasoccard {
 	}
 	control.18 {
 		iface MIXER
-		name 'ADC Bias'
+		name 'CODEC ADC Bias'
 		value 'Normal operation'
 		comment {
 			access 'read write'
@@ -243,7 +243,7 @@ state.sc5xxasoccard {
 	}
 	control.19 {
 		iface MIXER
-		name 'DAC Bias'
+		name 'CODEC DAC Bias'
 		value 'Normal operation'
 		comment {
 			access 'read write'
@@ -257,7 +257,7 @@ state.sc5xxasoccard {
 	}
 	control.20 {
 		iface MIXER
-		name 'Capture Bias'
+		name 'CODEC Capture Bias'
 		value 'Normal operation'
 		comment {
 			access 'read write'
@@ -270,7 +270,7 @@ state.sc5xxasoccard {
 	}
 	control.21 {
 		iface MIXER
-		name 'Playback Bias'
+		name 'CODEC Playback Bias'
 		value 'Normal operation'
 		comment {
 			access 'read write'
@@ -283,7 +283,7 @@ state.sc5xxasoccard {
 	}
 	control.22 {
 		iface MIXER
-		name 'Headphone Bias'
+		name 'CODEC Headphone Bias'
 		value 'Normal operation'
 		comment {
 			access 'read write'
@@ -297,7 +297,7 @@ state.sc5xxasoccard {
 	}
 	control.23 {
 		iface MIXER
-		name 'Left Playback Mixer Left DAC Switch'
+		name 'CODEC Left Playback Mixer Left DAC Switch'
 		value true
 		comment {
 			access 'read write'
@@ -307,7 +307,7 @@ state.sc5xxasoccard {
 	}
 	control.24 {
 		iface MIXER
-		name 'Left Playback Mixer Right DAC Switch'
+		name 'CODEC Left Playback Mixer Right DAC Switch'
 		value false
 		comment {
 			access 'read write'
@@ -317,7 +317,7 @@ state.sc5xxasoccard {
 	}
 	control.25 {
 		iface MIXER
-		name 'Left Playback Mixer Aux Bypass Volume'
+		name 'CODEC Left Playback Mixer Aux Bypass Volume'
 		value 0
 		comment {
 			access 'read write'
@@ -331,7 +331,7 @@ state.sc5xxasoccard {
 	}
 	control.26 {
 		iface MIXER
-		name 'Left Playback Mixer Right Bypass Volume'
+		name 'CODEC Left Playback Mixer Right Bypass Volu'
 		value 0
 		comment {
 			access 'read write'
@@ -345,7 +345,7 @@ state.sc5xxasoccard {
 	}
 	control.27 {
 		iface MIXER
-		name 'Left Playback Mixer Left Bypass Volume'
+		name 'CODEC Left Playback Mixer Left Bypass Volum'
 		value 0
 		comment {
 			access 'read write'
@@ -359,7 +359,7 @@ state.sc5xxasoccard {
 	}
 	control.28 {
 		iface MIXER
-		name 'Right Playback Mixer Left DAC Switch'
+		name 'CODEC Right Playback Mixer Left DAC Switch'
 		value false
 		comment {
 			access 'read write'
@@ -369,7 +369,7 @@ state.sc5xxasoccard {
 	}
 	control.29 {
 		iface MIXER
-		name 'Right Playback Mixer Right DAC Switch'
+		name 'CODEC Right Playback Mixer Right DAC Switch'
 		value true
 		comment {
 			access 'read write'
@@ -379,7 +379,7 @@ state.sc5xxasoccard {
 	}
 	control.30 {
 		iface MIXER
-		name 'Right Playback Mixer Aux Bypass Volume'
+		name 'CODEC Right Playback Mixer Aux Bypass Volum'
 		value 0
 		comment {
 			access 'read write'
@@ -393,7 +393,7 @@ state.sc5xxasoccard {
 	}
 	control.31 {
 		iface MIXER
-		name 'Right Playback Mixer Right Bypass Volume'
+		name 'CODEC Right Playback Mixer Right Bypass Vol'
 		value 0
 		comment {
 			access 'read write'
@@ -407,7 +407,7 @@ state.sc5xxasoccard {
 	}
 	control.32 {
 		iface MIXER
-		name 'Right Playback Mixer Left Bypass Volume'
+		name 'CODEC Right Playback Mixer Left Bypass Volu'
 		value 0
 		comment {
 			access 'read write'
@@ -421,7 +421,7 @@ state.sc5xxasoccard {
 	}
 	control.33 {
 		iface MIXER
-		name 'Left LR Playback Mixer Left Volume'
+		name 'CODEC Left LR Playback Mixer Left Volume'
 		value 2
 		comment {
 			access 'read write'
@@ -435,7 +435,7 @@ state.sc5xxasoccard {
 	}
 	control.34 {
 		iface MIXER
-		name 'Left LR Playback Mixer Right Volume'
+		name 'CODEC Left LR Playback Mixer Right Volume'
 		value 0
 		comment {
 			access 'read write'
@@ -449,7 +449,7 @@ state.sc5xxasoccard {
 	}
 	control.35 {
 		iface MIXER
-		name 'Right LR Playback Mixer Left Volume'
+		name 'CODEC Right LR Playback Mixer Left Volume'
 		value 0
 		comment {
 			access 'read write'
@@ -463,7 +463,7 @@ state.sc5xxasoccard {
 	}
 	control.36 {
 		iface MIXER
-		name 'Right LR Playback Mixer Right Volume'
+		name 'CODEC Right LR Playback Mixer Right Volume'
 		value 2
 		comment {
 			access 'read write'
@@ -477,7 +477,7 @@ state.sc5xxasoccard {
 	}
 	control.37 {
 		iface MIXER
-		name 'DAC Mono-Stereo-Mode'
+		name 'CODEC DAC Mono-Stereo-Mode'
 		value Stereo
 		comment {
 			access 'read write'
@@ -487,30 +487,6 @@ state.sc5xxasoccard {
 			item.1 'Mono Left Channel (L+R)'
 			item.2 'Mono Right Channel (L+R)'
 			item.3 'Mono (L+R)'
-		}
-	}
-	control.38 {
-		iface MIXER
-		name 'DAC Playback Mux'
-		value AIFIN
-		comment {
-			access 'read write'
-			type ENUMERATED
-			count 1
-			item.0 DSP
-			item.1 AIFIN
-		}
-	}
-	control.39 {
-		iface MIXER
-		name 'Capture Mux'
-		value Decimator
-		comment {
-			access 'read write'
-			type ENUMERATED
-			count 1
-			item.0 DSP
-			item.1 Decimator
 		}
 	}
 }
