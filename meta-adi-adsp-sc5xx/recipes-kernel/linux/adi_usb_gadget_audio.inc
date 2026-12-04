@@ -9,7 +9,5 @@ GADGET_AUDIO_PIO = " \
 
 SRC_URI:append = "${GADGET_AUDIO_PATCH}"
 
-SRC_URI:append:adsp-sc589-ezkit = "${GADGET_AUDIO_PIO}"
 SRC_URI:append:adsp-sc589-mini  = "${GADGET_AUDIO_PIO}"
-SRC_URI:append:adsp-sc584-ezkit = "${GADGET_AUDIO_PIO}"
 SRC_URI:append:adsp-sc573-ezlite = "${GADGET_AUDIO_PIO}"
