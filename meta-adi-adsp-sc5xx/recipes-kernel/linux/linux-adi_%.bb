@@ -24,8 +24,6 @@ KERNEL_BRANCH ?= "adsp-${LINUX_VERSION}-y"
 SRCREV = "ed9005670afde13ad84c84894a5b986708809f19"
 
 
-SRC_URI:append:adsp-sc589-ezkit = " file://feature/cfg/snd_ezkit.scc"
-SRC_URI:append:adsp-sc584-ezkit = " file://feature/cfg/snd_ezkit.scc"
 SRC_URI:append:adsp-sc573-ezlite = " file://feature/cfg/snd_ezkit.scc"
 
 SRC_URI:append:adsp-sc598-som-ezkit = " file://feature/cfg/pkte.cfg"
