@@ -27,7 +27,7 @@ python() {
 
 }
 
-UBOOT_BRANCH ?= "adi-u-boot-2025.10.y"
+UBOOT_BRANCH ?= "caleb/mtd-partition-names"
 
 # On the SC598, we can't boot directly from the eMMC due to default speed configuration issues
 # We can boot the SPL from OSPI or QSPI and then subsequently boot U-Boot Proper from eMMC
@@ -54,6 +54,7 @@ SRC_URI += " \
 "
 
 EXTRA_OEMAKE:append:adsp-sc598-som-ezkit = "${@' DEVICE_TREE=sc598-som-ezkit-sd' if bb.utils.to_boolean(d.getVar('ADSP_SC598_SDCARD')) else ''}"
+EXTRA_OEMAKE:append:adsp-sc846-som-ezkit = "${@' DEVICE_TREE=sc846-som-ezkit-spinand' if bb.utils.to_boolean(d.getVar('ADSP_SC846_SPINAND')) else ''}"
 SRC_URI:append = "${@d.getVar('USB_PATCH') if (bb.utils.to_boolean(d.getVar('ADSP_SC59X_USB'))) else ''}"
 
 SRC_URI:append = "${@' file://0002-developer-mode-enable.patch' if bb.utils.to_boolean(d.getVar('DEVELOPER_MODE')) else '' }"
