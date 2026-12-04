@@ -24,8 +24,6 @@ KERNEL_BRANCH ?= "adsp-6.18.y/staging/sc846-mtd-names"
 SRCREV = "${AUTOREV}"
 
 
-SRC_URI:append:adsp-sc589-ezkit = " file://feature/cfg/snd_ezkit.scc"
-SRC_URI:append:adsp-sc584-ezkit = " file://feature/cfg/snd_ezkit.scc"
 SRC_URI:append:adsp-sc573-ezlite = " file://feature/cfg/snd_ezkit.scc"
 
 SRC_URI:append:adsp-sc598-som-ezkit = " file://feature/cfg/pkte.cfg"
