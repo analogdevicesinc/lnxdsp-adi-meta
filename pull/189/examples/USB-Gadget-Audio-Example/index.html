@@ -311,7 +311,9 @@ g_audio gadget: g_audio ready
 </pre></div>
 </div>
 <div class="clear-left"></div></div></div><p>A new sound card <code class="docutils literal notranslate"><span class="pre">UAC2Gadget</span></code> is generated both for playback and capture on
-the EZ-KIT board:</p>
+the board. The listing below is from an ADSP-SC589-MINI; on the ADSP-SC594 and
+ADSP-SC598 EZ-KITs, the card 0 devices are <code class="docutils literal notranslate"><span class="pre">HSPORT-A-adau1962-hifi</span></code> and
+<code class="docutils literal notranslate"><span class="pre">HSPORT-B-adau1977-hifi</span></code>:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
@@ -344,11 +346,12 @@ card 1: UAC2Gadget [UAC2_Gadget], device 0: UAC2 PCM [UAC2 PCM]
 </div>
 <div class="clear-left"></div></div></div><p>Record audio data from the new generated UAC2 sound card (arecord <code class="docutils literal notranslate"><span class="pre">card</span> <span class="pre">1</span></code>,
 <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">0</span></code>) and play the recorded data via normal playback device (aplay
-<code class="docutils literal notranslate"><span class="pre">card</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">0</span></code>)</p>
+<code class="docutils literal notranslate"><span class="pre">card</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">0</span></code>). The SPORT only takes 20, 24 and 32-bit samples, so
+play through <code class="docutils literal notranslate"><span class="pre">plughw</span></code>, which converts the 16-bit samples:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>arecord<span class="w"> </span>-f<span class="w"> </span>dat<span class="w"> </span>-t<span class="w"> </span>wav<span class="w"> </span>-D<span class="w"> </span>hw:1,0<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>-r<span class="w"> </span><span class="m">48000</span><span class="w"> </span>-f<span class="w"> </span>S16_LE<span class="w"> </span><span class="p">|</span><span class="w"> </span>aplay<span class="w"> </span>-D<span class="w"> </span>hw:0,0
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>arecord<span class="w"> </span>-f<span class="w"> </span>dat<span class="w"> </span>-t<span class="w"> </span>wav<span class="w"> </span>-D<span class="w"> </span>hw:1,0<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>-r<span class="w"> </span><span class="m">48000</span><span class="w"> </span>-f<span class="w"> </span>S16_LE<span class="w"> </span><span class="p">|</span><span class="w"> </span>aplay<span class="w"> </span>-D<span class="w"> </span>plughw:0,0
 </pre></div>
 </div>
 <div class="clear-left"></div></div><div><div class="no-select highlight-text notranslate"><div class="highlight"><pre><span></span>Recording WAVE 'stdin' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo

@@ -452,10 +452,8 @@ due to gaps or corruption due to overlaps.</p>
 <h4>U-Boot<a class="headerlink" href="#u-boot" title="Link to this heading"></a></h4>
 <p>All of L2 can be addressed directly from U-Boot and no specific allocation is
 necessary. To run U-Boot from L2 it is necessary to modify
-<code class="docutils literal notranslate"><span class="pre">CONFIG_SYS_TEXT_BASE</span></code> in <code class="docutils literal notranslate"><span class="pre">/include/configs/&lt;BOARD&gt;.h:doc:</span></code>. See <cite>Altering
-the L3 allocation on ARM
-&lt;Configuring-System-Memory-When-Using-Linux-and-SHARC-Applications&gt;</cite> for
-further instructions.</p>
+<code class="docutils literal notranslate"><span class="pre">CONFIG_TEXT_BASE</span></code> in the board’s U-Boot defconfig. See <a class="reference internal" href="#altering-the-l3-allocation-on-arm">Altering the L3
+allocation on ARM</a> for further instructions.</p>
 </section>
 <section id="linux">
 <h4>Linux<a class="headerlink" href="#linux" title="Link to this heading"></a></h4>
@@ -464,21 +462,21 @@ each family platform as <strong>sram</strong> sections. The device tree source f
 located in the Linux source repo in the <code class="docutils literal notranslate"><span class="pre">/arch/arm/boot/dts</span></code> directory. The
 file will be named as <code class="docutils literal notranslate"><span class="pre">&lt;DEVICE_FAMILY&gt;.dtsi</span></code> so for SC584 it is
 <code class="docutils literal notranslate"><span class="pre">sc58x.dtsi</span></code>. There are two sections (<code class="docutils literal notranslate"><span class="pre">sram0</span></code> and <code class="docutils literal notranslate"><span class="pre">sram1</span></code>)</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sram0: sram-icc@20080000 {
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sram0: sram-icc@20084000 {
      compatible = "mmio-sram";
      #address-cells = &lt;1&gt;;
      #size-cells = &lt;1&gt;;
-     reg = &lt;0x20080000 0x1000&gt;;
-     ranges = &lt;0 0x20080000 0x1000&gt;;
+     reg = &lt;0x20084000 0x4000&gt;;
+     ranges = &lt;0 0x20084000 0x4000&gt;; /* 16 KiB */
 };
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sram1: sram-icc@20084000 {
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>sram1: sram-reserved@20088000 {
      compatible = "mmio-sram";
      #address-cells = &lt;1&gt;;
      #size-cells = &lt;1&gt;;
-     reg = &lt;0x20084000 0x3B000&gt;;
-     ranges = &lt;0 0x20084000 0x3B000&gt;;
+     reg = &lt;0x20088000 0x18000&gt;;
+     ranges = &lt;0 0x20088000 0x18000&gt;; /* 96 KiB */
 };
 </pre></div>
 </div>
@@ -520,25 +518,26 @@ be updated to refer to another memory section.</p>
 <h4>U-Boot<a class="headerlink" href="#id1" title="Link to this heading"></a></h4>
 <p>Part of U-Boot is an init sequence which sets up <strong>DDR</strong> for use. The DDR
 specific settings for a number of common parts are defined in
-<code class="docutils literal notranslate"><span class="pre">arch/arm/cpu/armv7/&lt;DEVICE_FAMILY&gt;/dmcinit.h</span></code>. Should a different DDR device
+<code class="docutils literal notranslate"><span class="pre">arch/arm/mach-sc5xx/init/dmcinit.h</span></code>. Should a different DDR device
 be required the settings for the device can be added to this file. Controlling
-the DDR3 allocation is done by adjusting <code class="docutils literal notranslate"><span class="pre">CONFIG_SYS_SDRAM_BASE</span></code>,
-<code class="docutils literal notranslate"><span class="pre">CONFIG_SYS_SDRAM_SIZE</span></code> and <code class="docutils literal notranslate"><span class="pre">CONFIG_SYS_TEXT_BASE</span></code> in
-<code class="docutils literal notranslate"><span class="pre">/include/configs/&lt;BOARD&gt;.h</span></code>. For the SC584-EZKIT configuration in
-<code class="docutils literal notranslate"><span class="pre">/include/configs/sc584-ezkit.h</span></code> the defaults settings are:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#define CONFIG_SYS_SDRAM_BASE 89000000
-#define CONFIG_SYS_SDRAM_SIZE 7000000
-#define CONFIG_SYS_TEXT_BASE 89200000
+the DDR3 allocation is done by adjusting <code class="docutils literal notranslate"><span class="pre">CFG_SYS_SDRAM_BASE</span></code> and
+<code class="docutils literal notranslate"><span class="pre">CFG_SYS_SDRAM_SIZE</span></code> in <code class="docutils literal notranslate"><span class="pre">include/configs/&lt;BOARD&gt;.h</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">CONFIG_TEXT_BASE</span></code> in the board’s defconfig. For the SC584-EZKIT
+configuration, <code class="docutils literal notranslate"><span class="pre">include/configs/sc584-ezkit.h</span></code> and the <code class="docutils literal notranslate"><span class="pre">CONFIG_TEXT_BASE</span></code>
+default give:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#define CFG_SYS_SDRAM_BASE   0x89000000
+#define CFG_SYS_SDRAM_SIZE   0x7000000
+CONFIG_TEXT_BASE=0x89200000
 </pre></div>
 </div>
 <p>Adjusting the memory allocation of L3 for SC584-EZKIT such that all of it is
-available for U-Boot running on the ARM core requires <code class="docutils literal notranslate"><span class="pre">CONFIG_SYS_SDRAM_BASE</span></code>
-to be set to <code class="docutils literal notranslate"><span class="pre">0x80000000</span></code>, <code class="docutils literal notranslate"><span class="pre">CONFIG_SYS_SDRAM_SIZE</span></code> to be set to
-<code class="docutils literal notranslate"><span class="pre">0x10000000</span></code> and <code class="docutils literal notranslate"><span class="pre">CONFIG_SYS_TEXT_BASE</span></code> to be set to <code class="docutils literal notranslate"><span class="pre">0x80200000</span></code> as
+available for U-Boot running on the ARM core requires <code class="docutils literal notranslate"><span class="pre">CFG_SYS_SDRAM_BASE</span></code>
+to be set to <code class="docutils literal notranslate"><span class="pre">0x80000000</span></code>, <code class="docutils literal notranslate"><span class="pre">CFG_SYS_SDRAM_SIZE</span></code> to be set to
+<code class="docutils literal notranslate"><span class="pre">0x10000000</span></code> and <code class="docutils literal notranslate"><span class="pre">CONFIG_TEXT_BASE</span></code> to be set to <code class="docutils literal notranslate"><span class="pre">0x80200000</span></code> as
 shown below.</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#define CONFIG_SYS_SDRAM_BASE 80000000
-#define CONFIG_SYS_SDRAM_SIZE 10000000
-#define CONFIG_SYS_TEXT_BASE 80200000
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>#define CFG_SYS_SDRAM_BASE   0x80000000
+#define CFG_SYS_SDRAM_SIZE   0x10000000
+CONFIG_TEXT_BASE=0x80200000
 </pre></div>
 </div>
 </section>
@@ -571,9 +570,8 @@ set to <code class="docutils literal notranslate"><span class="pre">0x80000000</
 installation folder (<code class="docutils literal notranslate"><span class="pre">SHARC\ldf\ADSP-SC584.ldf</span></code>)</p>
 <p>When building a compressed kernel it is furthermore necessary to change the
 address where the kernel is decompressed to. This is configured in
-<code class="docutils literal notranslate"><span class="pre">/arch/arm/mach-&lt;DSP_FAMILY&gt;/Makefile.boot</span></code>. Continuing with our SC584-EZKIT
-example, the file is <code class="docutils literal notranslate"><span class="pre">/arch/arm/mach-sc58x/Makefile.boot</span></code> and the relocation
-addresses are listed for each device type for the SC58X family. The addresses
+<code class="docutils literal notranslate"><span class="pre">/arch/arm/mach-sc5xx/Makefile.boot</span></code>, where the relocation addresses are
+listed for each board. The addresses
 for the <code class="docutils literal notranslate"><span class="pre">CONFIG_MACH_SC584_EZKIT</span></code> should be adjusted such that they match the
 desired start address, but the slight offsets must be retained as shown below.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>zreladdr-y += 0x80008000

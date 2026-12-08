@@ -291,6 +291,17 @@ on ADSP-SC59x boards.</p>
 <p>The Falcon Mode feature is supported on Linux for ADSP-SC5xx Processors
 version 3.0.0 and later, and on SC59x platforms.</p>
 </div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>U-Boot 2025.10 (<code class="docutils literal notranslate"><span class="pre">adi-u-boot-2025.10.y</span></code>), used by this release, has no
+Falcon Mode configurations for the ADSP-SC59x boards: with the <code class="docutils literal notranslate"><span class="pre">falcon</span></code>
+machine feature, the U-Boot build fails because
+<code class="docutils literal notranslate"><span class="pre">sc598-som-ezkit-falcon_defconfig</span></code> doesn’t exist. It also no longer has
+the <code class="docutils literal notranslate"><span class="pre">update_spi_uboot_only</span></code> and <code class="docutils literal notranslate"><span class="pre">update_spi_fit</span></code> commands used below;
+boot media are programmed from Linux with the installer described in the
+Getting Started guides. The instructions on this page apply to earlier
+releases.</p>
+</div>
 <section id="what-is-falcon-mode">
 <h3>What is Falcon Mode?<a class="headerlink" href="#what-is-falcon-mode" title="Link to this heading"></a></h3>
 <p>Falcon Mode is a U-Boot feature that shortens boot time by allowing the Secondary Program Loader (SPL) to boot the Linux kernel directly, bypassing the full U-Boot bootloader. For more details, see the <a class="icon link reference external" href="https://github.com/ARM-software/u-boot/blob/master/doc/README.falcon" target="_blank">U-Boot Falcon Mode documentation</a>.</p>

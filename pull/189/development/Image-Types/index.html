@@ -481,8 +481,10 @@ partition 2 (<code class="docutils literal notranslate"><span class="pre">mmcarg
 <code class="docutils literal notranslate"><span class="pre">u-boot-spl.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">u-boot.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">fitImage</span></code> and the EROFS root
 filesystem, and writable UBIFS <code class="docutils literal notranslate"><span class="pre">overlay</span></code> and <code class="docutils literal notranslate"><span class="pre">data</span></code> volumes, laid
 out by <code class="docutils literal notranslate"><span class="pre">files/genimage/nand.cfg</span></code>. Write it with <code class="docutils literal notranslate"><span class="pre">ubiformat</span></code>.
-U-Boot’s <code class="docutils literal notranslate"><span class="pre">nandboot</span></code> attaches UBI to the <code class="docutils literal notranslate"><span class="pre">xspi1-data</span></code> partition by
-name and mounts the <code class="docutils literal notranslate"><span class="pre">rootfs</span></code> volume from its <code class="docutils literal notranslate"><span class="pre">ubiblock</span></code> device.</p></td>
+U-Boot’s <code class="docutils literal notranslate"><span class="pre">nandboot</span></code> loads the <code class="docutils literal notranslate"><span class="pre">fitImage</span></code> from the <code class="docutils literal notranslate"><span class="pre">kernel</span></code>
+volume, and its kernel arguments attach UBI to the <code class="docutils literal notranslate"><span class="pre">carrier-nand</span></code>
+partition by name and mount the <code class="docutils literal notranslate"><span class="pre">rootfs</span></code> volume from its
+<code class="docutils literal notranslate"><span class="pre">ubiblock</span></code> device.</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">usb.img</span></code></p></td>
 <td><p>ADSP-SC573, ADSP-SC589, ADSP-SC594 and ADSP-SC598 only: a USB mass

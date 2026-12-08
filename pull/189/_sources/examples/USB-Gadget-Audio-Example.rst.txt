@@ -41,7 +41,9 @@ Type the following into the target board:
     g_audio gadget: g_audio ready
 
 A new sound card ``UAC2Gadget`` is generated both for playback and capture on
-the EZ-KIT board:
+the board. The listing below is from an ADSP-SC589-MINI; on the ADSP-SC594 and
+ADSP-SC598 EZ-KITs, the card 0 devices are ``HSPORT-A-adau1962-hifi`` and
+``HSPORT-B-adau1977-hifi``:
 
 .. shell::
 
@@ -64,11 +66,12 @@ the EZ-KIT board:
 
 Record audio data from the new generated UAC2 sound card (arecord ``card 1``,
 ``device 0``) and play the recorded data via normal playback device (aplay
-``card 0``, ``device 0``)
+``card 0``, ``device 0``). The SPORT only takes 20, 24 and 32-bit samples, so
+play through ``plughw``, which converts the 16-bit samples:
 
 .. shell::
 
-   $arecord -f dat -t wav -D hw:1,0 -c 2 -r 48000 -f S16_LE | aplay -D hw:0,0
+   $arecord -f dat -t wav -D hw:1,0 -c 2 -r 48000 -f S16_LE | aplay -D plughw:0,0
     Recording WAVE 'stdin' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
     Playing WAVE 'stdin' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
 

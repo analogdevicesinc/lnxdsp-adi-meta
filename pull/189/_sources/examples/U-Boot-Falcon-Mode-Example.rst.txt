@@ -12,6 +12,17 @@ on ADSP-SC59x boards.
    The Falcon Mode feature is supported on Linux for ADSP-SC5xx Processors
    version 3.0.0 and later, and on SC59x platforms.
 
+.. warning::
+
+   U-Boot 2025.10 (``adi-u-boot-2025.10.y``), used by this release, has no
+   Falcon Mode configurations for the ADSP-SC59x boards: with the ``falcon``
+   machine feature, the U-Boot build fails because
+   ``sc598-som-ezkit-falcon_defconfig`` doesn't exist. It also no longer has
+   the ``update_spi_uboot_only`` and ``update_spi_fit`` commands used below;
+   boot media are programmed from Linux with the installer described in the
+   Getting Started guides. The instructions on this page apply to earlier
+   releases.
+
 What is Falcon Mode?
 ~~~~~~~~~~~~~~~~~~~~
 

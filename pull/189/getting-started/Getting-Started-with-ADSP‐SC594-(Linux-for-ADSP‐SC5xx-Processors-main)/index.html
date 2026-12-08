@@ -728,10 +728,27 @@ Continue? [y/i/N]:
 </div>
 <p>Select y to program everything, or i to enter interactive mode (to selectively
 program certain partitions on the SPI flash). The default for this and all
-programming prompts is N for no. The installer writes <code class="docutils literal notranslate"><span class="pre">u-boot-spl.ldr</span></code>,
-<code class="docutils literal notranslate"><span class="pre">u-boot.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">fitImage</span></code> and <code class="docutils literal notranslate"><span class="pre">rootfs.ubi</span></code> to the <code class="docutils literal notranslate"><span class="pre">u-boot-spl</span></code>,
-<code class="docutils literal notranslate"><span class="pre">u-boot</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code> and <code class="docutils literal notranslate"><span class="pre">rootfs</span></code> partitions of the SPI flash. It skips the
-SPI flash when the root filesystem is mounted from it.</p>
+programming prompts is N for no. With y, the installer writes <code class="docutils literal notranslate"><span class="pre">flash.img</span></code> to
+the whole SPI flash, which takes a few minutes; without <code class="docutils literal notranslate"><span class="pre">flash.img</span></code>, and in
+interactive mode, it writes <code class="docutils literal notranslate"><span class="pre">u-boot-spl.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">u-boot.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">fitImage</span></code>
+and <code class="docutils literal notranslate"><span class="pre">rootfs.ubi</span></code> to the <code class="docutils literal notranslate"><span class="pre">u-boot-spl</span></code>, <code class="docutils literal notranslate"><span class="pre">u-boot</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rootfs</span></code> partitions of the SPI flash. It skips the SPI flash when the root
+filesystem is mounted from it.</p>
+<p>The init script will then move on to the octal SPI flash programming, once for
+each octal SPI flash that has <code class="docutils literal notranslate"><span class="pre">som-</span></code> or <code class="docutils literal notranslate"><span class="pre">carrier-</span></code> boot partitions</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>======== SOM Octal SPI Flash Installer ========
+Install U-Boot, the kernel and the rootfs to the SOM octal SPI flash
+
+This will erase and program the som-u-boot-spl, som-u-boot,
+som-kernel and som-rootfs partitions.
+Continue? [y/N]:
+</pre></div>
+</div>
+<p>Select y to program the octal SPI flash, or N to skip programming. The
+installer writes <code class="docutils literal notranslate"><span class="pre">xspi.img</span></code> to the whole flash when it has one that fits,
+and otherwise writes <code class="docutils literal notranslate"><span class="pre">u-boot-spl.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">u-boot.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">fitImage</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rootfs.ubi</span></code> to the four partitions, skipping <code class="docutils literal notranslate"><span class="pre">rootfs.ubi</span></code> when it is
+larger than the partition or built for different eraseblocks.</p>
 <p>The init script will then move on to the USB programming</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>======== USB Installer ========
 

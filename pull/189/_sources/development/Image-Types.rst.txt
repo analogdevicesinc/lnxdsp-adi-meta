@@ -196,8 +196,10 @@ Each image copies the files that program a board into
        ``u-boot-spl.ldr``, ``u-boot.ldr``, ``fitImage`` and the EROFS root
        filesystem, and writable UBIFS ``overlay`` and ``data`` volumes, laid
        out by ``files/genimage/nand.cfg``. Write it with ``ubiformat``.
-       U-Boot's ``nandboot`` attaches UBI to the ``xspi1-data`` partition by
-       name and mounts the ``rootfs`` volume from its ``ubiblock`` device.
+       U-Boot's ``nandboot`` loads the ``fitImage`` from the ``kernel``
+       volume, and its kernel arguments attach UBI to the ``carrier-nand``
+       partition by name and mount the ``rootfs`` volume from its
+       ``ubiblock`` device.
    * - ``usb.img``
      - ADSP-SC573, ADSP-SC589, ADSP-SC594 and ADSP-SC598 only: a USB mass
        storage device, with ``fitImage`` on the 32M ext4 partition 1
