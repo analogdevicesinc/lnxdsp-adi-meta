@@ -110,6 +110,7 @@
 <li><a class="reference internal" href="#setup-the-hardware">Setup the hardware</a></li>
 <li><a class="reference internal" href="#transfer-run-and-flash-u-boot-on-the-board-for-the-first-time">Transfer, run and flash U-Boot on the board for the first time</a><ul>
 <li><a class="reference internal" href="#transfer-and-run-u-boot-on-ram">Transfer and run U-Boot on RAM</a></li>
+<li><a class="reference internal" href="#flash-unsigned-u-boot-to-spi-flash">Flash (Unsigned) U-Boot to SPI Flash</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#programming-linux">Programming Linux</a><ul>
@@ -702,14 +703,66 @@ interrupt the boot process before the countdown terminates:</p>
 </pre></div>
 </div>
 </section>
+<section id="flash-unsigned-u-boot-to-spi-flash">
+<h3>Flash (Unsigned) U-Boot to SPI Flash<a class="headerlink" href="#flash-unsigned-u-boot-to-spi-flash" title="Link to this heading"></a></h3>
+<p>In the U-Boot console, set the IP address of the Linux PC that hosts the U-Boot
+loader files, and on the host PC, set up the HTTP server according to the
+instructions in <a class="reference internal" href="../../getting-started/Getting-Started-with-ADSP‐SC598-(Linux-for-ADSP‐SC5xx-Processors-main)/"><span class="doc">Getting Started with ADSP-SC598 main
+(Bootstrapping to Linux section)</span></a>.
+We will use this to program the unsigned LDR files for the first boot, and for
+programming the signed firmware files later.</p>
+<p><strong>Terminal1: minicom</strong></p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">=&gt; setenv serverip &lt;SERVERIP&gt;</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>To find the IP address of your host Linux PC you can issue the <code class="docutils literal notranslate"><span class="pre">ip</span> <span class="pre">addr</span></code>
+command from the shell or console.</p>
+</div>
+<p>If your network <strong>supports</strong> DHCP, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">=&gt; dhcp</span>
+</pre></div>
+</div>
+<p>If your network <strong>does NOT support</strong> DHCP, run:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">=&gt; set ipaddr &lt;ADDR&gt;</span>
+</pre></div>
+</div>
+<p>Where <code class="docutils literal notranslate"><span class="pre">&lt;ADDR&gt;</span></code> is the IP address you want to assign.</p>
+<p>Next, run the U-Boot update command to copy the U-Boot loader files from the
+host PC to the target board, and write it into flash:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">=&gt; run update_uboot</span>
+</pre></div>
+</div>
+<p>You will see an output similar to the one below:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">=&gt; run update_uboot</span>
+<span class="go">SF: Detected is25lp01g with page size 256 Bytes, erase size 4 KiB, total 128 MiB</span>
+<span class="gp">#</span><span class="c1">#################################################</span>
+<span class="go">Packets received 57, Transfer Successful</span>
+<span class="go">Bytes transferred = 75944 (128a8 hex)</span>
+<span class="go">SF: 262144 bytes @ 0x0 Erased: OK</span>
+<span class="go">device 0 offset 0x0, size 0x40000</span>
+<span class="go">SF: 262144 bytes @ 0x0 Written: OK</span>
+<span class="gp">#</span><span class="c1">#################################################</span>
+<span class="go">Packets received 734, Transfer Successful</span>
+<span class="go">Bytes transferred = 1056512 (101f00 hex)</span>
+<span class="go">SF: 1835008 bytes @ 0x40000 Erased: OK</span>
+<span class="go">device 0 offset 0x40000, size 0x1c0000</span>
+<span class="go">SF: 1835008 bytes @ 0x40000 Written: OK</span>
+</pre></div>
+</div>
+<p>At this point the U-Boot binary is stored in flash. You can now disconnect the
+ICE-1000 or ICE-2000 from the development board and make sure to switch the
+BMODE to position 1. You will only need to reconnect this if your board fails
+to boot and you need to re-follow these instructions. Reset the board after
+setting the boot mode to SPI, and break into U-boot by pressing any key.</p>
+</section>
 </section>
 <section id="programming-linux">
 <h2>Programming Linux<a class="headerlink" href="#programming-linux" title="Link to this heading"></a></h2>
 <section id="bootstrapping-to-linux">
 <h3>Bootstrapping to Linux<a class="headerlink" href="#bootstrapping-to-linux" title="Link to this heading"></a></h3>
-<p>We need to bootstrap to Linux to program both the secure keys and the signed firmware to the board.
-U-Boot has no commands to program the boot media, so bootstrap to Linux from
-the U-Boot loaded over JTAG above. Follow the instructions
+<p>We need to bootstrap to Linux to program both the secure keys and the signed firmware to the board. Follow the instructions
 from <a class="reference internal" href="../../getting-started/Getting-Started-with-ADSP‐SC598-(Linux-for-ADSP‐SC5xx-Processors-main)/"><span class="doc">Getting Started with ADSP-SC598 main (Bootstrapping to Linux section)</span></a></p>
 <p>The username is <strong>root</strong> and the password is <strong>adi</strong>.</p>
 </section>
