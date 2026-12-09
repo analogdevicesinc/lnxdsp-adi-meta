@@ -4,6 +4,8 @@ allow_root() {
                -e 's/^#PermitRootLogin.*/PermitRootLogin yes/' ${UNPACKDIR}/sshd_config
 }
 
+OPENSSH_HOST_KEY_DIR:adsp-sc5xx = "${localstatedir}/lib/ssh"
+
 inherit adsp-ptest-cleanup
 
 # Regress tests (names without .sh) that fail on ADSP-SC5xx boards
