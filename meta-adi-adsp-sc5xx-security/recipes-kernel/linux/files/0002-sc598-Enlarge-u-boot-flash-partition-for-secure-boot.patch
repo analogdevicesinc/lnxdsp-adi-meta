@@ -1,4 +1,4 @@
-From 6aae3434acbd83deab7898532469df49d36450ea Mon Sep 17 00:00:00 2001
+From 205b1fcf2d621fc165dddf85860faa440f32a826 Mon Sep 17 00:00:00 2001
 From: Caleb Ethridge <caleb.ethridge@analog.com>
 Date: Mon, 17 Aug 2026 09:16:15 -0400
 Subject: [PATCH] sc598: Enlarge u-boot flash partition for secure boot
@@ -16,10 +16,10 @@ Signed-off-by: Caleb Ethridge <caleb.ethridge@analog.com>
  2 files changed, 10 insertions(+), 10 deletions(-)
 
 diff --git a/arch/arm64/boot/dts/adi/sc598-som-revD.dtsi b/arch/arm64/boot/dts/adi/sc598-som-revD.dtsi
-index c9188dc0259f2..a93965ff00ca2 100644
+index 32660842e998..6ebcda6405b3 100644
 --- a/arch/arm64/boot/dts/adi/sc598-som-revD.dtsi
 +++ b/arch/arm64/boot/dts/adi/sc598-som-revD.dtsi
-@@ -108,17 +108,17 @@ partition@0 {
+@@ -107,17 +107,17 @@ partition@0 {
  
  			partition@40000 {
  				label = "u-boot";
@@ -43,7 +43,7 @@ index c9188dc0259f2..a93965ff00ca2 100644
  		};
  	};
 diff --git a/arch/arm64/boot/dts/adi/sc598-som-revE.dtsi b/arch/arm64/boot/dts/adi/sc598-som-revE.dtsi
-index 5d85fe5a4245a..c59773ff3d365 100644
+index 651cded42ded..46651985bb01 100644
 --- a/arch/arm64/boot/dts/adi/sc598-som-revE.dtsi
 +++ b/arch/arm64/boot/dts/adi/sc598-som-revE.dtsi
 @@ -106,17 +106,17 @@ partition@0 {
