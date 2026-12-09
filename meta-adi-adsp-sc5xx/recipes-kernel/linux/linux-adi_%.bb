@@ -20,7 +20,7 @@ LINUX_VERSION = "6.18.31"
 PV = "${LINUX_VERSION}+git"
 KERNEL_BRANCH ?= "adsp-${LINUX_VERSION}-y"
 
-SRCREV = "067afc664698941a903b0b9bbe9496154a22e49e"
+SRCREV = "ed9005670afde13ad84c84894a5b986708809f19"
 
 
 SRC_URI:append:adsp-sc594-som-ezkit = " file://feature/cfg/snd_ezkit.scc"
@@ -34,6 +34,7 @@ SRC_URI:append:adsp-sc598-som-ezkit = ' file://0001-SC598-fix-stmmac-dma-split-h
 SRC_URI:append:adsp-sc598-som-ezkit = "${@bb.utils.contains('CMA_PATCH', '1', ' file://enable_cma.cfg', '', d)}"
 SRC_URI:append = "${@bb.utils.contains('ADSP_DEBUG', '1', ' file://0001-Yocto-Debug-Build.patch', '', d)}"
 SRC_URI:append = ' file://0001-snd-sc5xx-Matching-implementation-to-legacy.patch'
+SRC_URI:append = " file://0001-ubi-block-Fix-reads-into-highmem-pages.patch"
 
 do_install:append(){
 	rm -rf ${D}/lib/modules/*-yocto-standard/modules.builtin.modinfo
