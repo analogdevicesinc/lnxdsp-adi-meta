@@ -206,11 +206,9 @@ Each image copies the files that program a board into
        (``usbboot``) and ``rootfs.ext4`` as partition 2 (``usbargs``), laid
        out by ``files/genimage/usb.cfg``
 
-The boot flash partition sizes come from the ``ADSP_SPI_*`` variables in the
-machine configuration, which follow the partitions in the device tree. The full
-and test images, and the images on the ADSP-SC573 other than the tiny image,
-are too large for the boot flash ``rootfs`` partition, so they don't build
-``rootfs.ubi``, ``flash.img`` or ``nand.img``.
+The full and test images, and the images on the ADSP-SC573 other than the tiny
+image, are too large for the boot flash ``rootfs`` partition, so they don't
+build ``rootfs.ubi``, ``flash.img`` or ``nand.img``.
 
 Building an Image
 -----------------
