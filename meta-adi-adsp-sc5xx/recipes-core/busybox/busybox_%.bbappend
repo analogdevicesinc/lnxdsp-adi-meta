@@ -1,6 +1,6 @@
-FILESEXTRAPATHS:prepend := "${THISDIR}/busybox:"
+FILESEXTRAPATHS:prepend:adi-distro := "${THISDIR}/busybox:"
 
-SRC_URI += " \
+SRC_URI:append:adi-distro = " \
 	file://defconfig \
 	file://tiny.cfg \
 "

@@ -3,6 +3,6 @@ inherit adsp-ptest-cleanup
 # Regress tests (names without .sh) that fail on ADSP-SC5xx boards
 OPENSSH_PTEST_SKIP ?= "dynamic-forward"
 
-do_install_ptest:append() {
+do_install_ptest:append:adi-distro() {
     sed -i '1a export SKIP_LTESTS="${OPENSSH_PTEST_SKIP}"' ${D}${PTEST_PATH}/run-ptest
 }

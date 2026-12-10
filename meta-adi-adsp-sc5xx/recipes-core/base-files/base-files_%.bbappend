@@ -1,13 +1,7 @@
-FILESEXTRAPATHS:append := "${THISDIR}/${PN}:"
+FILESEXTRAPATHS:append:adi-distro := "${THISDIR}/${PN}:"
 
-do_install_basefilesissue () {
-	if [ "${hostname}" ]; then
-		echo ${hostname} > ${D}${sysconfdir}/hostname
-	fi
-
+# Replace the generated /etc/issue and /etc/issue.net with the ADI banner
+do_install:append:adi-distro () {
 	install -m 644 ${UNPACKDIR}/issue*  ${D}${sysconfdir}
-}
-
-do_install:append () {
 	: > ${D}${sysconfdir}/motd
 }

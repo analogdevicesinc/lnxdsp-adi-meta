@@ -1,9 +1,13 @@
 # Wrap run-ptest so files a suite creates in its ptest directory are removed before and
 # after each run. The pristine file list is recorded at build time.
+#
+# Only with the ADI reference distros (the adi-distro override), so that inheriting the
+# class from a bbappend leaves the recipe unchanged for other distros.
 
 ADSP_PTEST_PRISTINE = ".ptest-pristine"
 
-do_install_ptest_base[postfuncs] += "adsp_ptest_cleanup_wrap"
+ADSP_PTEST_CLEANUP_WRAP:adi-distro = "adsp_ptest_cleanup_wrap"
+do_install_ptest_base[postfuncs] += "${@d.getVar('ADSP_PTEST_CLEANUP_WRAP') or ''}"
 
 adsp_ptest_cleanup_wrap() {
     cd ${D}${PTEST_PATH}
@@ -41,7 +45,7 @@ EOF
 
 # Recorded at package time so files added after do_install (e.g. ptest/bin alternatives
 # symlinks from ptest_update_alternatives) count as pristine.
-PACKAGE_PREPROCESS_FUNCS:append = "${@bb.utils.contains('PTEST_ENABLED', '1', ' adsp_ptest_pristine_list', '', d)}"
+PACKAGE_PREPROCESS_FUNCS:append:adi-distro = "${@bb.utils.contains('PTEST_ENABLED', '1', ' adsp_ptest_pristine_list', '', d)}"
 
 adsp_ptest_pristine_list() {
     [ -f ${PKGD}${PTEST_PATH}/run-ptest.real ] || return 0

@@ -20,7 +20,7 @@ UTIL_LINUX_PTEST_EXCLUDE ?= " \
 
 # Remove the tests rather than extending run.sh --exclude, which matches by substring
 # (excluding lsfd/mkfds-raw6 would also skip lsfd/mkfds-raw).
-do_install_ptest:append() {
+do_install_ptest:append:adi-distro() {
     for t in ${UTIL_LINUX_PTEST_EXCLUDE}; do
         [ -e ${D}${PTEST_PATH}/tests/ts/$t ] || bbfatal "util-linux test $t no longer exists"
         rm -rf ${D}${PTEST_PATH}/tests/ts/$t
