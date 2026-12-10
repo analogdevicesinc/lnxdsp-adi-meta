@@ -15,4 +15,6 @@ PREFERRED_PROVIDER_virtual/bootloader = "u-boot-adi"
 
 EXTRA_IMAGEDEPENDS += "virtual/bootloader"
 
+TOOLCHAIN_HOST_TASK:append = " nativesdk-openocd-adi nativesdk-ldr-adi"
+
 MACHINE_FEATURES = "kernel26 serial ethernet usbhost usbgadget mmc alsa"
