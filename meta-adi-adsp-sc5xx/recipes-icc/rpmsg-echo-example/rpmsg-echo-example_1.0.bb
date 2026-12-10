@@ -1,6 +1,9 @@
 DESCRIPTION = "RPMsg-List Echo Example program for ADI"
 LICENSE = "CLOSED"
 
+# The firmware below is per machine, so skip the recipe on other machines
+inherit adsp-sc5xx-compatible
+
 S = "${UNPACKDIR}"
 
 # The echo firmware is built per machine. For the sc846 all we've got is
@@ -18,6 +21,8 @@ SRC_URI += " \
 	${ECHO_FW} \
 	file://test_rpmsg_echo.sh \
 "
+
+PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 do_install() {
 	install -m 0755 -d ${D}${bindir}
