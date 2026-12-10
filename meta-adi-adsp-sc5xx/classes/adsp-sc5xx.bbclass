@@ -49,6 +49,9 @@ IMAGE_INSTALL = " \
 PASSWD_ROOT = "\$5\$j9T8zDE13LXUGyc6\$utDvGwFWR.kt/AKwwbHnXC14HJBqbcWwvLoDDLMQrc8"
 EXTRA_USERS_PARAMS = "usermod -p '${PASSWD_ROOT}' root;"
 
+# Let the evaluation image's default credentials log in over SSH
+IMAGE_FEATURES += "allow-root-login allow-empty-password"
+
 TOOLCHAIN_HOST_TASK:append = " nativesdk-openocd-adi"
 TOOLCHAIN_HOST_TASK:append = " nativesdk-ldr-adi"
 

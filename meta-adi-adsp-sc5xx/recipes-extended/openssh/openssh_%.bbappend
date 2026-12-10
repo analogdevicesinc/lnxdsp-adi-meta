@@ -1,9 +1,3 @@
-do_patch[postfuncs] += "allow_root"
-allow_root() {
-        sed -i -e 's/^#PermitEmptyPasswords.*/PermitEmptyPasswords yes/' \
-               -e 's/^#PermitRootLogin.*/PermitRootLogin yes/' ${UNPACKDIR}/sshd_config
-}
-
 inherit adsp-ptest-cleanup
 
 # Regress tests (names without .sh) that fail on ADSP-SC5xx boards
