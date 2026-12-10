@@ -13,6 +13,11 @@ STAGE_2_TARGET_NAME = "u-boot.ldr"
 
 inherit deploy deploy-dep
 
+# Uses the ADI machines' U-Boot, so skip the recipe on other machines
+inherit adsp-sc5xx-compatible
+
+PACKAGE_ARCH = "${MACHINE_ARCH}"
+
 do_compile() {
 	for f in ${STAGE_2_SRC}
 	do
