@@ -255,3 +255,41 @@ boot log:
 
    root@adsp-sc598-som-ezkit:~# dmesg | grep "Custom build"
    [    0.000000] Custom build: ADSP-SC598 production image
+
+Using the BSP Layer with Your Own Distro
+----------------------------------------
+
+``meta-adi-adsp-sc5xx`` holds both the board support and the ADI reference
+distros, ``adi-distro-glibc`` and ``adi-distro-musl`` (``adi-security`` is in
+``meta-adi-adsp-sc5xx-security``). The reference distros add ``adi-distro`` to
+``DISTROOVERRIDES``, and the layer's bbappends for recipes from other layers,
+such as ``base-files``, ``systemd``, ``busybox``, ``openssh``, ``rng-tools``
+and ``alsa-lib``, only take effect with that override. With your own
+``DISTRO``, those recipes build as they do upstream: there is no ADI login
+banner, no systemd watchdog or ``ttySC0`` getty settings, and BusyBox uses its
+upstream configuration.
+
+To apply the ADI settings anyway, add the override to your distro
+configuration:
+
+.. code-block::
+
+   DISTROOVERRIDES:append = ":adi-distro"
+
+Alternatively, copy only the bbappends you need into your own layer.
+
+The ``adsp-sc5xx-*`` images are evaluation images. They set the root password
+to ``adi`` and enable the ``allow-root-login`` and ``allow-empty-password``
+image features, so SSH accepts root logins. Use your own image recipe for a
+product.
+
+``linux-adi``, ``u-boot-adi``, ``adsp-boot``, ``rpmsg-echo-example`` and the
+``adsp-sc5xx-*`` images inherit the ``adsp-sc5xx-compatible`` class, whose
+``COMPATIBLE_MACHINE`` lists the ADI reference machines. BitBake skips these
+recipes for any other ``MACHINE``, so for a custom board extend
+``COMPATIBLE_MACHINE`` in a bbappend in your layer, for example
+``linux-adi_%.bbappend``:
+
+.. code-block::
+
+   COMPATIBLE_MACHINE:append = "|my-sc598-board"
