@@ -60,6 +60,42 @@ jobs:
       build-sdk: ${{ matrix.build-sdk }}
       upload-artifacts: ${{ matrix.upload-artifacts }}
 
+  build-sc598-variables:
+    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.TOKEN_GENERATOR_APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.TOKEN_GENERATOR_APP_PRIVATE_KEY }}
+    permissions:
+      contents: write
+      id-token: write
+    with:
+      machine: adsp-sc598-som-ezkit
+      image: adsp-sc5xx-minimal
+      build-config-file: kas/adsp-sc5xx.yml
+      build-variables: >-
+        ADSP_DEBUG=1
+        ADSP_SC59X_USB=1
+        ADSP_SC598_SDCARD=1
+      build-sdk: false
+      upload-artifacts: false
+
+  build-sc846-variables:
+    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci
+    secrets:
+      APP_CLIENT_ID: ${{ secrets.TOKEN_GENERATOR_APP_ID }}
+      APP_PRIVATE_KEY: ${{ secrets.TOKEN_GENERATOR_APP_PRIVATE_KEY }}
+    permissions:
+      contents: write
+      id-token: write
+    with:
+      machine: adsp-sc846-som-ezkit
+      image: adsp-sc5xx-minimal
+      build-config-file: kas/adsp-sc5xx.yml
+      build-variables: >-
+        ADSP_SC846_NAND=1
+      build-sdk: false
+      upload-artifacts: false
+
   deploy_cloudsmith:
     needs: [build]
     if: ${{ github.event.pull_request.head.repo.full_name == github.repository || github.event_name == 'push' }}
