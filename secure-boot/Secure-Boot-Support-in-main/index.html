@@ -8,8 +8,8 @@
 
     <title>Secure Boot Support (main) &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=07ad7716" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -72,7 +72,7 @@
         <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
         
         <a id="logo" href="../../">
-          <div>ADSP Yocto</div>
+          <div>Yocto</div>
         </a>
       </span>
       <span class="reverse">
@@ -84,7 +84,7 @@
 
   <div class="repotoc-tree overlay">
     <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
   </div>
@@ -156,7 +156,7 @@ Content on this topic
 </label>
 <div class="repotoc-tree">
   <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
 </div>
@@ -693,8 +693,7 @@ interrupt the boot process before the countdown terminates:</p>
 <span class="go">DRAM:  224 MiB</span>
 <span class="go">Core:  142 devices, 22 uclasses, devicetree: embed</span>
 <span class="go">MMC:   mmc@310C7000: 0</span>
-<span class="go">Loading Environment from SPIFlash... SF: Detected is25lp512 with page size 256 Bytes, erase size 4 KiB, total 64 MiB</span>
-<span class="go">OK</span>
+<span class="go">Loading Environment from nowhere... OK</span>
 <span class="go">In:    serial@0x31003000</span>
 <span class="go">Out:   serial@0x31003000</span>
 <span class="go">Err:   serial@0x31003000</span>
@@ -1001,20 +1000,20 @@ regression_8103 OK
 <h3>Using the SHARC Cores<a class="headerlink" href="#using-the-sharc-cores" title="Link to this heading"></a></h3>
 <section id="signing-the-sharc-firmware">
 <h4>Signing the SHARC firmware<a class="headerlink" href="#signing-the-sharc-firmware" title="Link to this heading"></a></h4>
-<p>First, copy the firmware files from <code class="docutils literal notranslate"><span class="pre">/lib/firmware</span></code> on the target system, to
-the host. Then, the following commands can be used to sign the firmware.
-Finally, transfer the signed files back to the target and place in
-<code class="docutils literal notranslate"><span class="pre">/lib/firmware</span></code> next to the original firmware.</p>
+<p>First, copy the firmware files from <code class="docutils literal notranslate"><span class="pre">/lib/firmware/adi</span></code> on the target
+system, to the host. Then, the following commands can be used to sign the
+firmware. Finally, transfer the signed files back to the target and place in
+<code class="docutils literal notranslate"><span class="pre">/lib/firmware/adi</span></code> next to the original firmware.</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/opt/analog/cces/2.12.1/adi_signtool<span class="w"> </span>-proc<span class="w"> </span>ADSP-SC598<span class="w"> </span>sign<span class="w"> </span>-type<span class="w"> </span>BLp<span class="w"> </span>-algo<span class="w"> </span>ecdsa256<span class="w"> </span>-infile<span class="w"> </span>adi_adsp_core1_fw.ldr<span class="w"> </span>-outfile<span class="w"> </span>adi_adsp_core1_fw_signed.ldr<span class="w"> </span>-prikey<span class="w"> </span>/opt/adi-testkeys/testkey.der
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/opt/analog/cces/2.12.1/adi_signtool<span class="w"> </span>-proc<span class="w"> </span>ADSP-SC598<span class="w"> </span>sign<span class="w"> </span>-type<span class="w"> </span>BLp<span class="w"> </span>-algo<span class="w"> </span>ecdsa256<span class="w"> </span>-infile<span class="w"> </span>rpmsg_echo_sharc_core1.ldr<span class="w"> </span>-outfile<span class="w"> </span>rpmsg_echo_sharc_core1_signed.ldr<span class="w"> </span>-prikey<span class="w"> </span>/opt/adi-testkeys/testkey.der
 </pre></div>
 </div>
 <div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/opt/analog/cces/2.12.1/adi_signtool<span class="w"> </span>-proc<span class="w"> </span>ADSP-SC598<span class="w"> </span>sign<span class="w"> </span>-type<span class="w"> </span>BLp<span class="w"> </span>-algo<span class="w"> </span>ecdsa256<span class="w"> </span>-infile<span class="w"> </span>adi_adsp_core2_fw.ldr<span class="w"> </span>-outfile<span class="w"> </span>adi_adsp_core2_fw_signed.ldr<span class="w"> </span>-prikey<span class="w"> </span>/opt/adi-testkeys/testkey.der
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>/opt/analog/cces/2.12.1/adi_signtool<span class="w"> </span>-proc<span class="w"> </span>ADSP-SC598<span class="w"> </span>sign<span class="w"> </span>-type<span class="w"> </span>BLp<span class="w"> </span>-algo<span class="w"> </span>ecdsa256<span class="w"> </span>-infile<span class="w"> </span>rpmsg_echo_sharc_core2.ldr<span class="w"> </span>-outfile<span class="w"> </span>rpmsg_echo_sharc_core2_signed.ldr<span class="w"> </span>-prikey<span class="w"> </span>/opt/adi-testkeys/testkey.der
 </pre></div>
 </div>
 <div class="clear-left"></div></div></div></section>
@@ -1051,13 +1050,13 @@ Finally, transfer the signed files back to the target and place in
 <div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sharc-cli<span class="w"> </span>-l<span class="w"> </span>/lib/firmware/adi_adsp_core1_fw_signed.ldr<span class="w"> </span><span class="m">0</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sharc-cli<span class="w"> </span>-l<span class="w"> </span>/lib/firmware/adi/rpmsg_echo_sharc_core1_signed.ldr<span class="w"> </span><span class="m">0</span>
 </pre></div>
 </div>
 <div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sharc-cli<span class="w"> </span>-l<span class="w"> </span>/lib/firmware/adi_adsp_core2_fw_signed.ldr<span class="w"> </span><span class="m">1</span>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sharc-cli<span class="w"> </span>-l<span class="w"> </span>/lib/firmware/adi/rpmsg_echo_sharc_core2_signed.ldr<span class="w"> </span><span class="m">1</span>
 </pre></div>
 </div>
 <div class="clear-left"></div></div><div><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># Re-start the SHARC cores</span>
@@ -1085,12 +1084,10 @@ Finally, transfer the signed files back to the target and place in
 </pre></div>
 </div>
 <div class="clear-left"></div></div></div><p>After running the <code class="docutils literal notranslate"><span class="pre">modprobe</span></code> command, you should see output similar to below:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[   77.043231] adi-rpmsg scb:core0-rpmsg@0x28240000: vrings in vdev-vring reserved-memory.
-[   77.059071] adi-rpmsg scb:core0-rpmsg@0x28240000: assigned reserved memory node vdev0buffer@20084000
-[   77.079176] adi-rpmsg scb:core0-rpmsg@0x28240000: msg buffers in memory-region.
-[   77.104359] adi-rpmsg scb:core1-rpmsg@0x28a40000: vrings in vdev-vring reserved-memory.
-[   77.125730] adi-rpmsg scb:core1-rpmsg@0x28a40000: assigned reserved memory node vdev0buffer@200A8000
-[   77.155792] adi-rpmsg scb:core1-rpmsg@0x28a40000: msg buffers in memory-region.
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[   77.059071] adi-rpmsg core0-rpmsg: assigned reserved memory node vdev0buffer@20084000
+[   77.079176] adi-rpmsg core0-rpmsg: msg buffers in memory-region.
+[   77.125730] adi-rpmsg core1-rpmsg: assigned reserved memory node vdev1buffer@200a8000
+[   77.155792] adi-rpmsg core1-rpmsg: msg buffers in memory-region.
 [   77.183193] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x97
 [   77.190225] virtio_rpmsg_bus virtio0: creating channel sharc-echo-cap addr 0xa1
 [   77.199660] virtio_rpmsg_bus virtio0: rpmsg host is online

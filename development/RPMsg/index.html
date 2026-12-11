@@ -8,8 +8,8 @@
 
     <title>RPMsg &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=07ad7716" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -72,7 +72,7 @@
         <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
         
         <a id="logo" href="../../">
-          <div>ADSP Yocto</div>
+          <div>Yocto</div>
         </a>
       </span>
       <span class="reverse">
@@ -84,7 +84,7 @@
 
   <div class="repotoc-tree overlay">
     <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
   </div>
@@ -132,7 +132,7 @@ Content on this topic
 </label>
 <div class="repotoc-tree">
   <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
 </div>
@@ -410,27 +410,28 @@ abovementioned repositories.</p>
 <section id="rpmsg-with-yocto">
 <h3>RPMsg with yocto<a class="headerlink" href="#rpmsg-with-yocto" title="Link to this heading"></a></h3>
 <ol class="arabic simple">
-<li><p>In your local.conf file, append the following: <code class="docutils literal notranslate"><span class="pre">INSTALL_IMAGE:append</span> <span class="pre">=</span> <span class="pre">&quot;</span> <span class="pre">rpmsg-utils</span> <span class="pre">&quot;</span></code></p></li>
+<li><p>In the <code class="docutils literal notranslate"><span class="pre">conf/auto.conf</span></code> file within the build directory, append the
+following: <code class="docutils literal notranslate"><span class="pre">IMAGE_INSTALL:append</span> <span class="pre">=</span> <span class="pre">&quot;</span> <span class="pre">rpmsg-utils</span> <span class="pre">&quot;</span></code>. kas regenerates
+<code class="docutils literal notranslate"><span class="pre">conf/local.conf</span></code>, so changes made there are lost.</p></li>
 </ol>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>Make sure <code class="docutils literal notranslate"><span class="pre">DISTRO_FEATURES:append</span> <span class="pre">=</span> <span class="pre">&quot;</span> <span class="pre">linux_only_audio</span> <span class="pre">&quot;</span></code> is present in
-your local.conf</p>
+<p>Make sure the build uses the <code class="docutils literal notranslate"><span class="pre">linux_only_audio</span></code> audio mode. It is enabled
+by default by <code class="docutils literal notranslate"><span class="pre">kas/adsp-sc5xx.yml</span></code>; if you selected another audio mode in
+<code class="docutils literal notranslate"><span class="pre">conf/auto.conf</span></code>, remove it.</p>
 </div>
 <ol class="arabic simple" start="2">
 <li><p>Booting into Linux, the following messages should be visible in the kernel boot log:</p></li>
 </ol>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[    2.153877] adi_remoteproc 28240000.core1-rproc: Resource table set, enable rpmsg
-[    2.161710] adi_remoteproc 28240000.core1-rproc: Load verification enabled
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[    2.153877] adi_remoteproc 28240000.sharc: Resource table set, enable rpmsg
 [    2.168504] mmc0: SDHCI controller on 310c7000.mmc [310c7000.mmc] using ADMA
-[    2.175711] remoteproc remoteproc0: core1-rproc is available
-[    2.182065] adi_remoteproc 28a40000.core2-rproc: Resource table set, enable rpmsg
-[    2.189794] remoteproc remoteproc0: powering up core1-rproc
-[    2.195336] remoteproc remoteproc0: Booting fw image adi_adsp_core1_fw.ldr, size 32228
-[    2.203461] adi_remoteproc 28a40000.core2-rproc: Load verification enabled
-[    2.212513] remoteproc remoteproc1: core2-rproc is available
-[    2.220244] remoteproc remoteproc1: powering up core2-rproc
-[    2.228828] remoteproc remoteproc1: Booting fw image adi_adsp_core2_fw.ldr, size 3222
+[    2.175711] remoteproc remoteproc0: sharc is available
+[    2.182065] adi_remoteproc 28a40000.sharc: Resource table set, enable rpmsg
+[    2.189794] remoteproc remoteproc0: powering up sharc
+[    2.195336] remoteproc remoteproc0: Booting fw image adi/rpmsg_echo_sharc_core1.ldr, size 32228
+[    2.212513] remoteproc remoteproc1: sharc is available
+[    2.220244] remoteproc remoteproc1: powering up sharc
+[    2.228828] remoteproc remoteproc1: Booting fw image adi/rpmsg_echo_sharc_core2.ldr, size 3222
 </pre></div>
 </div>
 <div class="admonition note">
@@ -442,13 +443,13 @@ and execute the required firmware into the SHARC cores.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>[    2.246718] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x97
 [    2.253692] virtio_rpmsg_bus virtio0: creating channel sharc-echo-cap addr 0xa1
 [    2.261025] virtio_rpmsg_bus virtio0: rpmsg host is online
-[    2.266446]  remoteproc0#vdev0buffer: registered virtio0 (type 7)
+[    2.266446] rproc-virtio rproc-virtio.0.auto: registered virtio0 (type 7)
 [    2.272483] virtio_rpmsg_bus virtio1: rpmsg host is online
 [    2.272524] virtio_rpmsg_bus virtio1: creating channel sharc-echo addr 0x98
 [    2.284931] virtio_rpmsg_bus virtio1: creating channel sharc-echo-cap addr 0xa2
-[    2.292355]  remoteproc1#vdev0buffer: registered virtio1 (type 7)
-[    2.298370] remoteproc remoteproc0: remote processor core1-rproc is now up
-[    2.305218] remoteproc remoteproc1: remote processor core2-rproc is now up
+[    2.292355] rproc-virtio rproc-virtio.1.auto: registered virtio1 (type 7)
+[    2.298370] remoteproc remoteproc0: remote processor sharc is now up
+[    2.305218] remoteproc remoteproc1: remote processor sharc is now up
 </pre></div>
 </div>
 <div class="admonition note">

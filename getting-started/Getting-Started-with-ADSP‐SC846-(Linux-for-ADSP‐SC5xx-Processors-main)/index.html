@@ -8,8 +8,8 @@
 
     <title>Getting Started with ADSP-SC846 (main) &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=07ad7716" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -72,7 +72,7 @@
         <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
         
         <a id="logo" href="../../">
-          <div>ADSP Yocto</div>
+          <div>Yocto</div>
         </a>
       </span>
       <span class="reverse">
@@ -84,7 +84,7 @@
 
   <div class="repotoc-tree overlay">
     <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
   </div>
@@ -126,6 +126,10 @@
 <li><a class="reference internal" href="#nfs-boot">NFS Boot</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#booting-linux-using-emmc">Booting Linux Using eMMC</a><ul>
+<li><a class="reference internal" href="#booting-from-the-emmc">Booting from the eMMC</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -148,7 +152,7 @@ Content on this topic
 </label>
 <div class="repotoc-tree">
   <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
 </div>
@@ -721,7 +725,53 @@ Continue? [y/i/N]:
 </div>
 <p>Select y to program everything, or i to enter interactive mode (to selectively
 program certain partitions on the SPI flash). The default for this and all
-programming prompts is N for no.</p>
+programming prompts is N for no. With y, the installer writes <code class="docutils literal notranslate"><span class="pre">flash.img</span></code> to
+the whole SPI flash, which takes a few minutes; without <code class="docutils literal notranslate"><span class="pre">flash.img</span></code>, and in
+interactive mode, it writes <code class="docutils literal notranslate"><span class="pre">u-boot-spl.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">u-boot.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">fitImage</span></code>
+and <code class="docutils literal notranslate"><span class="pre">rootfs.ubi</span></code> to the <code class="docutils literal notranslate"><span class="pre">u-boot-spl</span></code>, <code class="docutils literal notranslate"><span class="pre">u-boot</span></code>, <code class="docutils literal notranslate"><span class="pre">kernel</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rootfs</span></code> partitions of the SPI flash. It skips the SPI flash when the root
+filesystem is mounted from it.</p>
+<p>The init script will then move on to the octal SPI flash programming, once for
+each octal SPI flash that has <code class="docutils literal notranslate"><span class="pre">som-</span></code> or <code class="docutils literal notranslate"><span class="pre">carrier-</span></code> boot partitions</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>======== SOM Octal SPI Flash Installer ========
+Install U-Boot, the kernel and the rootfs to the SOM octal SPI flash
+
+This will erase and program the som-u-boot-spl, som-u-boot,
+som-kernel and som-rootfs partitions.
+Continue? [y/N]:
+</pre></div>
+</div>
+<p>Select y to program the octal SPI flash, or N to skip programming. The
+installer writes <code class="docutils literal notranslate"><span class="pre">xspi.img</span></code> to the whole flash when it has one that fits,
+and otherwise writes <code class="docutils literal notranslate"><span class="pre">u-boot-spl.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">u-boot.ldr</span></code>, <code class="docutils literal notranslate"><span class="pre">fitImage</span></code> and
+<code class="docutils literal notranslate"><span class="pre">rootfs.ubi</span></code> to the four partitions, skipping <code class="docutils literal notranslate"><span class="pre">rootfs.ubi</span></code> when it is
+larger than the partition or built for different eraseblocks.</p>
+<p>The init script will then move on to the mmc programming</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>======== Emmc Installer ========
+Install U-Boot to EMMC
+
+This will erase and program EMMC.
+Continue? [y/N]:
+</pre></div>
+</div>
+<p>Select y to program the eMMC, or N to skip programming. The installer writes
+<code class="docutils literal notranslate"><span class="pre">emmc.img</span></code> to the eMMC: U-Boot SPL and U-Boot, partition 1 with the
+<code class="docutils literal notranslate"><span class="pre">fitImage</span></code>, and partition 2 with the ext4 root filesystem. It skips the eMMC
+when the root filesystem is mounted from it.</p>
+<p>The init script will then move on to the SPI NAND programming, when the board
+has a SPI NAND on xSPI1</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>======== NAND Installer ========
+Install nand.img to the carrier-nand NAND
+
+This will erase and program the NAND.
+Continue? [y/N]:
+</pre></div>
+</div>
+<p>Select y to program the NAND, or N to skip programming. The installer writes
+<code class="docutils literal notranslate"><span class="pre">nand.img</span></code> with <code class="docutils literal notranslate"><span class="pre">ubiformat</span></code>: a UBI image with volumes for U-Boot SPL,
+U-Boot, the <code class="docutils literal notranslate"><span class="pre">fitImage</span></code>, the EROFS root filesystem, and the writable
+<code class="docutils literal notranslate"><span class="pre">overlay</span></code> and <code class="docutils literal notranslate"><span class="pre">data</span></code> UBIFS volumes. On boards with a SPI NOR on xSPI1,
+the installer skips the NAND.</p>
 </section>
 </section>
 <section id="booting-linux-after-programming">
@@ -744,6 +794,11 @@ Password: adi
 <p>The default boot method for the adsp-sc846-som-ezkit is SPI boot. Turn the bootmode
 selector to 1, and reset the board. The board should now automatically boot to
 the Linux login.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The root filesystem in the SPI flash is a read-only EROFS image. Boot from
+the eMMC, SD card, USB or NFS for a writable root filesystem.</p>
+</div>
 </section>
 </section>
 <section id="network-booting">
@@ -767,6 +822,18 @@ as indicated above with the fitImage populated for booting.</p>
 <span class="go">=&gt; run nfsboot</span>
 <span class="go">......</span>
 <span class="go">......</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="booting-linux-using-emmc">
+<h2>Booting Linux Using eMMC<a class="headerlink" href="#booting-linux-using-emmc" title="Link to this heading"></a></h2>
+<p>Program the eMMC using the init script mmc instructions above.</p>
+<section id="booting-from-the-emmc">
+<h3>Booting from the eMMC<a class="headerlink" href="#booting-from-the-emmc" title="Link to this heading"></a></h3>
+<p>Now, boot to U-boot and interrupt autoboot to drop to the shell and enter the
+following command</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">=&gt; run mmcboot</span>
 </pre></div>
 </div>
 </section>

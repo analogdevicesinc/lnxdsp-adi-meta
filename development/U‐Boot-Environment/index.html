@@ -8,8 +8,8 @@
 
     <title>U-Boot Environment &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=07ad7716" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -72,7 +72,7 @@
         <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
         
         <a id="logo" href="../../">
-          <div>ADSP Yocto</div>
+          <div>Yocto</div>
         </a>
       </span>
       <span class="reverse">
@@ -84,7 +84,7 @@
 
   <div class="repotoc-tree overlay">
     <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
   </div>
@@ -131,7 +131,7 @@ Content on this topic
 </label>
 <div class="repotoc-tree">
   <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
 </div>
@@ -283,15 +283,13 @@ used to store information such as board-specific commands, run-time
 configuration options, network information and settings, filesystem
 settings and more.</p>
 <p>Some Examples include: - The board’s IP address - can be set manually or
-by DHCP - Names of files used to boot the system - such as a fitimage,
-jffs2 filesystem, etc. - Commands to update various parts of the system,
-such as U-Boot, the fitImage, linux’s rootfs, etc. - Autoboot options,
+by DHCP - The boot commands, such as <code class="docutils literal notranslate"><span class="pre">spiboot</span></code> and <code class="docutils literal notranslate"><span class="pre">nfsboot</span></code>, and the
+kernel arguments they pass - Autoboot options,
 such as the boot delay and key used to stop autoboot</p>
-<p>By default (on ADSP boards), a persistent copy of the environment is
-stored in the SPI Flash. This is loaded automatically on boot to
-populate the in-memory environment. If no valid environment is present
-in the flash - e.g. if the flash has been erased or corrupted - a
-default environment is loaded instead.</p>
+<p>On ADSP boards, U-Boot does not store the environment: it starts with the
+default environment built into U-Boot on every boot (<code class="docutils literal notranslate"><span class="pre">Loading</span> <span class="pre">Environment</span>
+<span class="pre">from</span> <span class="pre">nowhere...</span> <span class="pre">OK</span></code>). Changes made at the U-Boot prompt last until the next
+reset.</p>
 <p>More information on the environment, and many of the environment
 variables used by U-Boot, see <a class="icon link reference external" href="https://docs.u-boot.org/en/latest/usage/environment.html" target="_blank">Environment
 Variables</a>
@@ -303,20 +301,17 @@ in the U-Boot docs.</p>
 <h3><code class="docutils literal notranslate"><span class="pre">env</span></code> command<a class="headerlink" href="#env-command" title="Link to this heading"></a></h3>
 <p>U-Boot provides the <code class="docutils literal notranslate"><span class="pre">env</span></code> command to interact with the environment.
 The basic commands are:</p>
-<ul>
+<ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">set</span> <span class="pre">&lt;name&gt;</span> <span class="pre">[value]</span></code> (alias <code class="docutils literal notranslate"><span class="pre">setenv</span></code>) - set value <code class="docutils literal notranslate"><span class="pre">name</span></code> to
 <code class="docutils literal notranslate"><span class="pre">value</span></code>, or deletes <code class="docutils literal notranslate"><span class="pre">name</span></code> if <code class="docutils literal notranslate"><span class="pre">value</span></code> is not present.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">print</span> <span class="pre">[name]</span></code> (alias <code class="docutils literal notranslate"><span class="pre">printenv</span></code>) - print value <code class="docutils literal notranslate"><span class="pre">name</span></code>, or
 the whole environment if <code class="docutils literal notranslate"><span class="pre">name</span></code> is not present.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">default</span> <span class="pre">(-a</span> <span class="pre">|</span> <span class="pre">name</span> <span class="pre">...)</span></code> - set one or more values specified by
 <code class="docutils literal notranslate"><span class="pre">name</span></code> to their default values, or reset the entire environment if
-<code class="docutils literal notranslate"><span class="pre">-a</span></code> specified.</p>
-<p><em>Note: only modifies the in-memory copy - also run</em> <code class="docutils literal notranslate"><span class="pre">saveenv</span></code> <em>to
-reset the persistent copy</em></p>
-</li>
+<code class="docutils literal notranslate"><span class="pre">-a</span></code> specified.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">load</span></code> and <code class="docutils literal notranslate"><span class="pre">env</span> <span class="pre">save</span></code> (alias <code class="docutils literal notranslate"><span class="pre">saveenv</span></code>) - load/save the
-environment from persistent storage - uses the SPI Flash on ADSP
-boards.</p></li>
+environment from persistent storage. ADSP boards have none, so
+<code class="docutils literal notranslate"><span class="pre">saveenv</span></code> prints <code class="docutils literal notranslate"><span class="pre">Saving</span> <span class="pre">Environment</span> <span class="pre">to</span> <span class="pre">nowhere...</span> <span class="pre">not</span> <span class="pre">possible</span></code>.</p></li>
 </ul>
 <p>For a full command listing, see <a class="icon link reference external" href="https://docs.u-boot.org/en/latest/usage/cmd/env.html" target="_blank">env
 command</a> in the
@@ -328,58 +323,26 @@ contents of environment variable <code class="docutils literal notranslate"><spa
 <h3>Using Environment Variables<a class="headerlink" href="#using-environment-variables" title="Link to this heading"></a></h3>
 <p>There are two main ways to use environment variables: - The <code class="docutils literal notranslate"><span class="pre">run</span></code>
 command will execute the contents of a variable. For example, the
-<code class="docutils literal notranslate"><span class="pre">update_spi</span></code> command is stored as an environment variable, so is
-executed using <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">update_spi</span></code>. - Using curly-brace notation,
-similarly to Unix shells. For example, <code class="docutils literal notranslate"><span class="pre">tftpboot</span> <span class="pre">${tftpserverip}</span></code> will
-boot using the IP stored in <code class="docutils literal notranslate"><span class="pre">tftpserverip</span></code> as the server address.</p>
+<code class="docutils literal notranslate"><span class="pre">spiboot</span></code> command is stored as an environment variable, so is
+executed using <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">spiboot</span></code>. - Using curly-brace notation,
+similarly to Unix shells. For example, <code class="docutils literal notranslate"><span class="pre">wget</span> <span class="pre">${loadaddr}</span>
+<span class="pre">${serverip}:/fitImage</span></code> will download the <code class="docutils literal notranslate"><span class="pre">fitImage</span></code> to the address
+stored in <code class="docutils literal notranslate"><span class="pre">loadaddr</span></code>, from the server whose IP is stored in
+<code class="docutils literal notranslate"><span class="pre">serverip</span></code>.</p>
 </section>
 </section>
 <section id="the-persistent-environment">
 <h2>The Persistent Environment<a class="headerlink" href="#the-persistent-environment" title="Link to this heading"></a></h2>
-<p>By default, the environment is stored on the SPI Flash on ADSP boards.
-The default location varies by board:</p>
-<div class="table-wrapper docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p>Boards</p></th>
-<th class="head"><p>Location</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p>SC573, SC584, SC589</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0xD0000</span></code></p></td>
-</tr>
-<tr class="row-odd"><td><p>SC594, SC598-ezlite</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0x100000</span></code></p></td>
-</tr>
-<tr class="row-even"><td><p>SC598-ezkit</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">0x180000</span></code></p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<p>This is controlled by the config option <code class="docutils literal notranslate"><span class="pre">CONFIG_ENV_OFFSET</span></code>, usually
-set in the defconfig file for the relevant board
-(e.g. <code class="docutils literal notranslate"><span class="pre">configs/sc598-som-ezkit-spl_defconfig</span></code> for the SC598, running
-without Falcon enabled). Modifying the <code class="docutils literal notranslate"><span class="pre">CONFIG_ENV_OFFSET=...</span></code> line in
-the relevant file will change where it is stored.</p>
-<p><strong>BEWARE</strong> - the persistent environment is not updated when flashing
-U-Boot. Any changes previously made to the environment, either manually
-or by a U-Boot configuration option, may persist after updating U-Boot
-and cause unexpected behaviour. It is therefore recommended to reset the
-environment to the default after changing U-Boot configuration options,
-using:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">=&gt;</span> <span class="n">env</span> <span class="n">default</span> <span class="o">-</span><span class="n">f</span> <span class="o">-</span><span class="n">a</span>
-<span class="o">=&gt;</span> <span class="n">env</span> <span class="n">save</span>
-</pre></div>
-</div>
+<p>The ADSP boards’ U-Boot configurations do not set
+<code class="docutils literal notranslate"><span class="pre">CONFIG_ENV_IS_IN_SPI_FLASH</span></code> or any other environment location, so U-Boot
+builds with <code class="docutils literal notranslate"><span class="pre">CONFIG_ENV_IS_NOWHERE</span></code>: boot media are programmed from Linux,
+not from U-Boot. To change the environment permanently, change the default
+environment and rebuild U-Boot.</p>
 </section>
 <section id="the-default-environment">
 <h2>The Default Environment<a class="headerlink" href="#the-default-environment" title="Link to this heading"></a></h2>
-<p>As previously described, when U-Boot is unable to load a valid
-environment from the persistent storage, it will load the default
-environment. This is defined by plain-text environment files in U-Boot’s
-source.</p>
+<p>As previously described, U-Boot loads the default environment on every
+boot. This is defined by plain-text environment files in U-Boot’s source.</p>
 <p>Values common to all ADSP boards, such as the boot commands, are defined in
 <a class="icon git reference external" href="https://github.com/analogdevicesinc/u-boot/tree/adi-u-boot-2025.10.y/include/env/adi/adi_boot.env" target="_blank">adi_boot.env</a>.
 Each board has its own environment file under <code class="docutils literal notranslate"><span class="pre">board/adi/</span></code> that sets the
@@ -392,26 +355,33 @@ section.</p>
 </section>
 <section id="setting-default-boot-method">
 <h2>Setting Default Boot Method<a class="headerlink" href="#setting-default-boot-method" title="Link to this heading"></a></h2>
-<p>In order to change the default boot method (i.e., boot used by autoboot or
-executed after issuing <code class="docutils literal notranslate"><span class="pre">boot</span></code> within U-Boot shell), run the following within
-U-Boot:</p>
-<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">=&gt; setenv bootcmd &lt;boot method&gt;</span>
-<span class="go">=&gt; saveenv</span>
+<p>The default boot method (i.e., boot used by autoboot or executed after
+issuing <code class="docutils literal notranslate"><span class="pre">boot</span></code> within U-Boot shell) is set by <code class="docutils literal notranslate"><span class="pre">CONFIG_BOOTCOMMAND</span></code> in the
+board’s U-Boot defconfig: <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">spiboot</span></code>, or <code class="docutils literal notranslate"><span class="pre">run</span> <span class="pre">ramboot</span></code> on the
+ADSP-SC573. To use another boot
+method until the next reset, run the following within U-Boot:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="go">=&gt; setenv bootcmd 'run &lt;boot method&gt;'</span>
+<span class="go">=&gt; boot</span>
 </pre></div>
 </div>
-<p>Boot method can be set to the following:</p>
+<p>Boot method can be set to the following, where the board supports it:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">spiboot</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">ospiboot</span></code> (ADSP-SC594, ADSP-SC598 EZ-KIT and ADSP-SC846)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nandboot</span></code> (ADSP-SC846 EZ-KIT with SPI NAND)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">ramboot</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">nfsboot</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">mmcboot</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">usbboot</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">usbboot</span></code> (not ADSP-SC846)</p></li>
 </ul>
 <section id="important-notes">
 <h3>Important Notes<a class="headerlink" href="#important-notes" title="Link to this heading"></a></h3>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">sfdev</span></code> must be set when trying to boot with spiboot. Default QSPI usually requires sfdev to be <code class="docutils literal notranslate"><span class="pre">2:1</span></code></p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">usbboot</span></code> must be defined as per the USB boot guide prior to attempting boot with this method</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">spiboot</span></code> and <code class="docutils literal notranslate"><span class="pre">ospiboot</span></code> select the flash to read from themselves, in
+<code class="docutils literal notranslate"><span class="pre">sfdev</span></code> and <code class="docutils literal notranslate"><span class="pre">ospidev</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nfsboot</span></code> and <code class="docutils literal notranslate"><span class="pre">ramboot</span></code> download the <code class="docutils literal notranslate"><span class="pre">fitImage</span></code> with <code class="docutils literal notranslate"><span class="pre">wget</span></code>, from the
+web server at <code class="docutils literal notranslate"><span class="pre">serverip</span></code> on port <code class="docutils literal notranslate"><span class="pre">httpdstp</span></code> (8000 by default). Run
+<code class="docutils literal notranslate"><span class="pre">dhcp</span></code>, or set <code class="docutils literal notranslate"><span class="pre">ipaddr</span></code> and <code class="docutils literal notranslate"><span class="pre">serverip</span></code>, first.</p></li>
 </ul>
 </section>
 </section>

@@ -8,8 +8,8 @@
 
     <title>U-Boot Falcon Mode Example &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=07ad7716" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -72,7 +72,7 @@
         <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
         
         <a id="logo" href="../../">
-          <div>ADSP Yocto</div>
+          <div>Yocto</div>
         </a>
       </span>
       <span class="reverse">
@@ -84,7 +84,7 @@
 
   <div class="repotoc-tree overlay">
     <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
   </div>
@@ -142,7 +142,7 @@ Content on this topic
 </label>
 <div class="repotoc-tree">
   <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
 </div>
@@ -290,6 +290,17 @@ on ADSP-SC59x boards.</p>
 <p class="admonition-title">Note</p>
 <p>The Falcon Mode feature is supported on Linux for ADSP-SC5xx Processors
 version 3.0.0 and later, and on SC59x platforms.</p>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>U-Boot 2025.10 (<code class="docutils literal notranslate"><span class="pre">adi-u-boot-2025.10.y</span></code>), used by this release, has no
+Falcon Mode configurations for the ADSP-SC59x boards: with the <code class="docutils literal notranslate"><span class="pre">falcon</span></code>
+machine feature, the U-Boot build fails because
+<code class="docutils literal notranslate"><span class="pre">sc598-som-ezkit-falcon_defconfig</span></code> doesn’t exist. It also no longer has
+the <code class="docutils literal notranslate"><span class="pre">update_spi_uboot_only</span></code> and <code class="docutils literal notranslate"><span class="pre">update_spi_fit</span></code> commands used below;
+boot media are programmed from Linux with the installer described in the
+Getting Started guides. The instructions on this page apply to earlier
+releases.</p>
 </div>
 <section id="what-is-falcon-mode">
 <h3>What is Falcon Mode?<a class="headerlink" href="#what-is-falcon-mode" title="Link to this heading"></a></h3>

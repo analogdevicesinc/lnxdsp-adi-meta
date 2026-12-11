@@ -8,8 +8,8 @@
 
     <title>Boot Sequence &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=07ad7716" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -72,7 +72,7 @@
         <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
         
         <a id="logo" href="../../">
-          <div>ADSP Yocto</div>
+          <div>Yocto</div>
         </a>
       </span>
       <span class="reverse">
@@ -84,7 +84,7 @@
 
   <div class="repotoc-tree overlay">
     <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
   </div>
@@ -129,7 +129,7 @@ Content on this topic
 </label>
 <div class="repotoc-tree">
   <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
 </div>
@@ -434,7 +434,9 @@ rproc  [init|list|load|start|stop|reset|is_running|ping]
 <p>After the system has booted the kernel and mounted the initramfs, the
 remoteproc driver is initialised. It first probes the cores, before loading
 default firmware (located in <code class="docutils literal notranslate"><span class="pre">/lib/firmware</span></code>, both in the initramfs and in
-the normal root filesystem), normally <code class="docutils literal notranslate"><span class="pre">adi_adsp_core&lt;n&gt;_fw.ldr</span></code>.</p>
+the normal root filesystem), set by each core’s <code class="docutils literal notranslate"><span class="pre">firmware-name</span></code> device tree
+property. By default this is <code class="docutils literal notranslate"><span class="pre">adi/rpmsg_echo_sharc_core&lt;n&gt;.ldr</span></code>, or
+<code class="docutils literal notranslate"><span class="pre">adi/rpmsg_echo_sharc_core1.elf</span></code> on the ADSP-SC846.</p>
 <p>The rpmsg interface is then brought online to enable communication with the
 cores, creating a communication channel for each core.</p>
 <p>The firmware of the cores can be controlled from within Linux using the
@@ -445,25 +447,27 @@ example usage, see the “Using Linux (remoteproc)” section in the
 <section id="in-more-detail">
 <h4>In More Detail<a class="headerlink" href="#in-more-detail" title="Link to this heading"></a></h4>
 <ul class="simple">
-<li><p>Initial bring-up occurs within the probe function of the ADI remoteproc driver - <a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/067afc664698941a903b0b9bbe9496154a22e49e/drivers/remoteproc/adi_remoteproc.c#L801" target="_blank">adi_remoteproc_probe</a>. This makes a number of calls to the core Linux remoteproc driver:</p>
+<li><p>Initial bring-up occurs within the probe function of the ADI remoteproc driver - <a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/ed9005670afde13ad84c84894a5b986708809f19/drivers/remoteproc/adi_remoteproc.c#L998" target="_blank">adi_remoteproc_probe</a>. This makes a number of calls to the core Linux remoteproc driver:</p>
 <ul>
-<li><p><a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/067afc664698941a903b0b9bbe9496154a22e49e/drivers/remoteproc/remoteproc_core.c#L2464" target="_blank">rproc_alloc</a> to allocate a remoteproc handle</p></li>
-<li><p><a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/067afc664698941a903b0b9bbe9496154a22e49e/drivers/remoteproc/remoteproc_core.c#L2290" target="_blank">rproc_add</a> to register the device, which also calls <a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/067afc664698941a903b0b9bbe9496154a22e49e/drivers/remoteproc/remoteproc_core.c#L2233" target="_blank">rproc_validate</a> to ensure the device can be started by the driver.</p>
+<li><p><a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/ed9005670afde13ad84c84894a5b986708809f19/drivers/remoteproc/remoteproc_core.c#L2628" target="_blank">devm_rproc_alloc</a> to allocate a remoteproc handle</p></li>
+<li><p><a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/ed9005670afde13ad84c84894a5b986708809f19/drivers/remoteproc/remoteproc_core.c#L2290" target="_blank">rproc_add</a> to register the device, which also calls <a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/ed9005670afde13ad84c84894a5b986708809f19/drivers/remoteproc/remoteproc_core.c#L2233" target="_blank">rproc_validate</a> to ensure the device can be started by the driver.</p>
 <ul>
 <li><p>e.g. if the device is offline and has no start function, <code class="docutils literal notranslate"><span class="pre">rproc_validate</span></code> will fail.</p></li>
 <li><p>If this succeeds, <code class="docutils literal notranslate"><span class="pre">&lt;device</span> <span class="pre">name&gt;</span> <span class="pre">is</span> <span class="pre">available</span></code> is printed.</p></li>
-<li><p>Finally, <a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/067afc664698941a903b0b9bbe9496154a22e49e/drivers/remoteproc/remoteproc_core.c#L1909" target="_blank">rproc_boot</a> is triggered, and the core is powered up.</p></li>
+<li><p>Finally, <a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/ed9005670afde13ad84c84894a5b986708809f19/drivers/remoteproc/remoteproc_core.c#L1909" target="_blank">rproc_boot</a> is triggered, and the core is powered up.</p></li>
 </ul>
 </li>
 </ul>
 </li>
 </ul>
-<p>After <code class="docutils literal notranslate"><span class="pre">rproc_boot</span></code>, firmware loading begins. <code class="docutils literal notranslate"><span class="pre">adi_adsp_core&lt;core</span> <span class="pre">n&gt;_fw.ldr</span></code>
+<p>After <code class="docutils literal notranslate"><span class="pre">rproc_boot</span></code>, firmware loading begins. <code class="docutils literal notranslate"><span class="pre">adi/rpmsg_echo_sharc_core&lt;core</span> <span class="pre">n&gt;.ldr</span></code>
 is loaded from the initramfs by
-<a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/067afc664698941a903b0b9bbe9496154a22e49e/drivers/base/firmware_loader/main.c#L950" target="_blank">request_firmware</a> (from Linux’s generic firmware loader driver), then
-<a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/067afc664698941a903b0b9bbe9496154a22e49e/drivers/remoteproc/remoteproc_core.c#L1267" target="_blank">rproc_start</a> is called, passing the loaded firmware. The firmware is then
+<a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/ed9005670afde13ad84c84894a5b986708809f19/drivers/base/firmware_loader/main.c#L950" target="_blank">request_firmware</a> (from Linux’s generic firmware loader driver), then
+<a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/ed9005670afde13ad84c84894a5b986708809f19/drivers/remoteproc/remoteproc_core.c#L1267" target="_blank">rproc_start</a> is called, passing the loaded firmware. The firmware is then
 loaded onto the core over DMA, using
-<a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/067afc664698941a903b0b9bbe9496154a22e49e/drivers/remoteproc/adi_remoteproc.c#L235" target="_blank">ldr_load</a>, as well as the resource table (which was loaded during probing).
+<a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/ed9005670afde13ad84c84894a5b986708809f19/drivers/remoteproc/adi_remoteproc.c#L333" target="_blank">ldr_load</a>, as well as the resource table (which was loaded during probing).
+ELF firmware, such as the ADSP-SC846 default, is loaded with
+<a class="icon git reference external" href="https://github.com/analogdevicesinc/linux/tree/ed9005670afde13ad84c84894a5b986708809f19/drivers/remoteproc/remoteproc_elf_loader.c#L160" target="_blank">rproc_elf_load_segments</a> instead.
 Finally, the core is reset and started, and begins running the default
 firmware.</p>
 </section>

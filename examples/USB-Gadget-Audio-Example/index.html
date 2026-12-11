@@ -8,8 +8,8 @@
 
     <title>USB Gadget Audio Example &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=07ad7716" />
-    <script async="async" src="../../_static/app.umd.js?v=2fe15c61"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
+    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -72,7 +72,7 @@
         <label id="show-repotoc" for="input-show-repotoc" title="Show/hide docs">Documentation</label>
         
         <a id="logo" href="../../">
-          <div>ADSP Yocto</div>
+          <div>Yocto</div>
         </a>
       </span>
       <span class="reverse">
@@ -84,7 +84,7 @@
 
   <div class="repotoc-tree overlay">
     <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
   </div>
@@ -125,7 +125,7 @@ Content on this topic
 </label>
 <div class="repotoc-tree">
   <root>
-  <a href="../../index.html" class="current">ADSP Yocto</a>
+  <a href="../../index.html" class="current">Yocto</a>
 </root>
 
 </div>
@@ -274,8 +274,9 @@ PCs) as an audio card.</p>
 <p class="admonition-title">Note</p>
 <p>The USB Gadget Audio feature can be enabled when following the Getting
 Started Guides (version 3.0.0 or later). You need to append the following
-line to the <code class="docutils literal notranslate"><span class="pre">conf/local.conf</span></code> file - <code class="docutils literal notranslate"><span class="pre">DISTRO_FEATURES:append</span> <span class="pre">=</span> <span class="pre">&quot;</span>
-<span class="pre">adi_usb_gadget_audio&quot;</span></code> - before building the image.</p>
+line to the <code class="docutils literal notranslate"><span class="pre">conf/auto.conf</span></code> file within the build directory -
+<code class="docutils literal notranslate"><span class="pre">DISTRO_FEATURES:append</span> <span class="pre">=</span> <span class="pre">&quot;</span> <span class="pre">adi_usb_gadget_audio&quot;</span></code> - before building the
+image. kas regenerates <code class="docutils literal notranslate"><span class="pre">conf/local.conf</span></code>, so changes made there are lost.</p>
 </div>
 </section>
 <section id="hardware-configuration">
@@ -296,7 +297,7 @@ below:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ls<span class="w"> </span>/dev/snd/
 </pre></div>
 </div>
-<div class="clear-left"></div></div><div><div class="no-select highlight-text notranslate"><div class="highlight"><pre><span></span>by-path  controlC0  controlC1  pcmC0D0c  pcmC0D0p  pcmC1D0c  pcmC1D0p  timer
+<div class="clear-left"></div></div><div><div class="no-select highlight-text notranslate"><div class="highlight"><pre><span></span>by-path  controlC0  controlC1  pcmC0D0p  pcmC0D1c  pcmC1D0c  pcmC1D0p  timer
 </pre></div>
 </div>
 <div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
@@ -310,7 +311,9 @@ g_audio gadget: g_audio ready
 </pre></div>
 </div>
 <div class="clear-left"></div></div></div><p>A new sound card <code class="docutils literal notranslate"><span class="pre">UAC2Gadget</span></code> is generated both for playback and capture on
-the EZ-KIT board:</p>
+the board. The listing below is from an ADSP-SC589-MINI; on the ADSP-SC594 and
+ADSP-SC598 EZ-KITs, the card 0 devices are <code class="docutils literal notranslate"><span class="pre">HSPORT-A-adau1962-hifi</span></code> and
+<code class="docutils literal notranslate"><span class="pre">HSPORT-B-adau1977-hifi</span></code>:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
@@ -318,7 +321,7 @@ the EZ-KIT board:</p>
 </pre></div>
 </div>
 <div class="clear-left"></div></div><div><div class="no-select highlight-text notranslate"><div class="highlight"><pre><span></span>**** List of CAPTURE Hardware Devices ****
-card 0: sc5xxasoccard [sc5xx-asoc-card], device 0: adau1761 adau-hifi-0 []
+card 0: sound [sound], device 1: HSPORT-B-adau-hifi adau-hifi-1 []
   Subdevices: 1/1
   Subdevice #0: subdevice #0
 card 1: UAC2Gadget [UAC2_Gadget], device 0: UAC2 PCM [UAC2 PCM]
@@ -333,7 +336,7 @@ card 1: UAC2Gadget [UAC2_Gadget], device 0: UAC2 PCM [UAC2 PCM]
 </pre></div>
 </div>
 <div class="clear-left"></div></div><div><div class="no-select highlight-text notranslate"><div class="highlight"><pre><span></span>**** List of PLAYBACK Hardware Devices ****
-card 0: sc5xxasoccard [sc5xx-asoc-card], device 0: adau1761 adau-hifi-0 []
+card 0: sound [sound], device 0: HSPORT-A-adau-hifi adau-hifi-0 []
   Subdevices: 1/1
   Subdevice #0: subdevice #0
 card 1: UAC2Gadget [UAC2_Gadget], device 0: UAC2 PCM [UAC2 PCM]
@@ -343,11 +346,12 @@ card 1: UAC2Gadget [UAC2_Gadget], device 0: UAC2 PCM [UAC2 PCM]
 </div>
 <div class="clear-left"></div></div></div><p>Record audio data from the new generated UAC2 sound card (arecord <code class="docutils literal notranslate"><span class="pre">card</span> <span class="pre">1</span></code>,
 <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">0</span></code>) and play the recorded data via normal playback device (aplay
-<code class="docutils literal notranslate"><span class="pre">card</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">1</span></code>)</p>
+<code class="docutils literal notranslate"><span class="pre">card</span> <span class="pre">0</span></code>, <code class="docutils literal notranslate"><span class="pre">device</span> <span class="pre">0</span></code>). The SPORT only takes 20, 24 and 32-bit samples, so
+play through <code class="docutils literal notranslate"><span class="pre">plughw</span></code>, which converts the 16-bit samples:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>arecord<span class="w"> </span>-f<span class="w"> </span>dat<span class="w"> </span>-t<span class="w"> </span>wav<span class="w"> </span>-D<span class="w"> </span>hw:1,0<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>-r<span class="w"> </span><span class="m">48000</span><span class="w"> </span>-f<span class="w"> </span>S16_LE<span class="w"> </span><span class="p">|</span><span class="w"> </span>aplay<span class="w"> </span>-D<span class="w"> </span>hw:0,0
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>arecord<span class="w"> </span>-f<span class="w"> </span>dat<span class="w"> </span>-t<span class="w"> </span>wav<span class="w"> </span>-D<span class="w"> </span>hw:1,0<span class="w"> </span>-c<span class="w"> </span><span class="m">2</span><span class="w"> </span>-r<span class="w"> </span><span class="m">48000</span><span class="w"> </span>-f<span class="w"> </span>S16_LE<span class="w"> </span><span class="p">|</span><span class="w"> </span>aplay<span class="w"> </span>-D<span class="w"> </span>plughw:0,0
 </pre></div>
 </div>
 <div class="clear-left"></div></div><div><div class="no-select highlight-text notranslate"><div class="highlight"><pre><span></span>Recording WAVE 'stdin' : Signed 16 bit Little Endian, Rate 48000 Hz, Stereo
