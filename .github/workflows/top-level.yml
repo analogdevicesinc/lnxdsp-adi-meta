@@ -46,7 +46,7 @@ jobs:
             build-sdk: false
             upload-artifacts: false
 
-    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci
+    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci-build-variables
     secrets:
       APP_CLIENT_ID: ${{ secrets.TOKEN_GENERATOR_APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.TOKEN_GENERATOR_APP_PRIVATE_KEY }}
@@ -61,7 +61,7 @@ jobs:
       upload-artifacts: ${{ matrix.upload-artifacts }}
 
   build-sc598-variables:
-    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci
+    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci-build-variables
     secrets:
       APP_CLIENT_ID: ${{ secrets.TOKEN_GENERATOR_APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.TOKEN_GENERATOR_APP_PRIVATE_KEY }}
@@ -80,7 +80,7 @@ jobs:
       upload-artifacts: false
 
   build-sc846-variables:
-    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci
+    uses: analogdevicesinc/meta-adi/.github/workflows/build.yml@ci-build-variables
     secrets:
       APP_CLIENT_ID: ${{ secrets.TOKEN_GENERATOR_APP_ID }}
       APP_PRIVATE_KEY: ${{ secrets.TOKEN_GENERATOR_APP_PRIVATE_KEY }}
