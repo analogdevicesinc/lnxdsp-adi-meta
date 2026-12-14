@@ -20,13 +20,13 @@ various :external+system-level:doc:`use cases <products/adsp/use-cases>`.
 Latest Release
 --------------
 
-.. admonition:: Version 5.1.0 - Current Stable
+.. admonition:: Version 6.0.0 - Current Stable
    :class: tip
 
-   **Linux 6.18.31 (LTS)** | **Yocto Scarthgap** | **Enhanced RPMsg** |
-   **Secure Boot** | **New Audio Examples**
+   **Linux 6.18.31 (LTS)** | **Yocto Wrynose** | **kas Builds** |
+   **U-Boot 2025.10** | **Secure Boot**
 
-   :doc:`Release Landing Page <Linux-for-ADSP‐SC5xx-5.1.0-Landing-Page>` | `Full Release Notes <https://github.com/analogdevicesinc/lnxdsp-adi-meta/releases/tag/5.1.0-rel>`_ | :doc:`Older Releases <Older-Releases>`
+   :doc:`Release Landing Page <Linux-for-ADSP‐SC5xx-6.0.0-Landing-Page>` | `Full Release Notes <https://github.com/analogdevicesinc/lnxdsp-adi-meta/releases/tag/6.0.0-rel>`_ | :doc:`Older Releases <Older-Releases>`
 
 Development Version (main)
 --------------------------
@@ -35,7 +35,7 @@ The ``main`` branch of
 `lnxdsp-adi-meta <https://github.com/analogdevicesinc/lnxdsp-adi-meta>`_ is the
 latest development version of Linux for ADSP-SC5xx, built with
 `kas <https://kas.readthedocs.io>`_. The guides below follow ``main``; for the
-latest tested release, see 5.1.0 above.
+latest tested release, see 6.0.0 above.
 
 :doc:`Development Version Landing Page <Linux-for-ADSP‐SC5xx-main-Landing-Page>` | :doc:`Secure Boot (main) <secure-boot/Secure-Boot-Support-in-main>`
 
@@ -108,7 +108,7 @@ Documentation
    :hidden:
    :titlesonly:
 
-   Linux for ADSP SC5xx 5.1.0 <Linux-for-ADSP‐SC5xx-5.1.0-Landing-Page>
+   Linux for ADSP SC5xx 6.0.0 <Linux-for-ADSP‐SC5xx-6.0.0-Landing-Page>
    Linux for ADSP SC5xx main <Linux-for-ADSP‐SC5xx-main-Landing-Page>
    Older Releases <Older-Releases>
    Examples <examples/Examples>
