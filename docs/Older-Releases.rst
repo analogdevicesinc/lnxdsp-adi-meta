@@ -4,7 +4,7 @@ Older Releases
 This page provides links to documentation for previous releases of Linux for
 ADSP-SC5xx Processors.
 
-For the latest release, see :doc:`Linux for ADSP-SC5xx 5.1.0 <Linux-for-ADSP‐SC5xx-5.1.0-Landing-Page>`.
+For the latest release, see :doc:`Linux for ADSP-SC5xx 6.0.0 <Linux-for-ADSP‐SC5xx-6.0.0-Landing-Page>`.
 
 Available Releases
 ------------------
@@ -16,6 +16,9 @@ Available Releases
    * - Version
      - Release Notes
      - Documentation
+   * - **5.1.0**
+     - `Release Notes <https://github.com/analogdevicesinc/lnxdsp-adi-meta/releases/tag/5.1.0-rel>`__
+     - :doc:`5.1.0 Docs <Linux-for-ADSP‐SC5xx-5.1.0-Landing-Page>`
    * - **5.0.1**
      - `Release Notes <https://github.com/analogdevicesinc/lnxdsp-adi-meta/releases/tag/5.0.1-rel-1>`__
      - :doc:`5.0.1 Docs <Linux-for-ADSP‐SC5xx-5.0.1-Landing-Page>`
@@ -40,6 +43,7 @@ Available Releases
    :maxdepth: 1
    :hidden:
 
+   Linux-for-ADSP‐SC5xx-6.0.0-Landing-Page
    Linux-for-ADSP‐SC5xx-5.1.0-Landing-Page
    Linux-for-ADSP‐SC5xx-5.0.1-Landing-Page
    Linux-for-ADSP‐SC5xx-5.0.0-Landing-Page

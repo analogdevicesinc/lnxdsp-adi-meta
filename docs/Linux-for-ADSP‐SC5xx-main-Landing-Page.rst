@@ -10,7 +10,7 @@ built with `kas <https://kas.readthedocs.io>`_.
 
    The ``main`` branch is under active development and is not a tested release.
    For a stable version, use the latest release,
-   :doc:`Linux for ADSP-SC5xx 5.1.0 <Linux-for-ADSP‐SC5xx-5.1.0-Landing-Page>`.
+   :doc:`Linux for ADSP-SC5xx 6.0.0 <Linux-for-ADSP‐SC5xx-6.0.0-Landing-Page>`.
 
 Supported Boards
 ----------------
