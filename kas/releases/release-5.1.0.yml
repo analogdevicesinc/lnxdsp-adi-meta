@@ -1,0 +1,59 @@
+# Release 5.1.0, replaces release-5.1.0.xml of lnxdsp-repo-manifest.
+
+header:
+  version: 14
+
+machine: adsp-sc598-som-ezkit
+distro: adi-distro-glibc
+target: adsp-sc5xx-minimal
+
+repos:
+  meta-adi:
+    url: https://github.com/analogdevicesinc/lnxdsp-adi-meta.git
+    commit: 70151df112452013a9b69d97778adc5c922dacfa
+    layers:
+      meta-adi-adsp-sc5xx:
+
+  meta-adi-security:
+    url: https://github.com/analogdevicesinc/lnxdsp-adi-security-meta.git
+    commit: 10c1f643043bb11e22aa85fb8e88ea101b8af8f9
+    layers:
+      meta-adi-adsp-sc5xx-security:
+
+  poky:
+    url: https://git.yoctoproject.org/git/poky
+    commit: 44dcf08572ce391d7c0df4f8c7510af5e096baca
+    layers:
+      meta:
+      meta-poky:
+      meta-yocto-bsp:
+
+  meta-openembedded:
+    url: https://github.com/openembedded/meta-openembedded
+    commit: ae7dfb12245c7f9b9a353499e2688015bd4e6413
+    layers:
+      meta-oe:
+      meta-python:
+      meta-networking:
+      meta-multimedia:
+
+  meta-arm:
+    url: https://git.yoctoproject.org/git/meta-arm
+    commit: a81c19915b5b9e71ed394032e9a50fd06919e1cd
+    layers:
+      meta-arm:
+      meta-arm-toolchain:
+
+local_conf_header:
+  adi: |
+    PACKAGE_CLASSES ?= "package_ipk"
+    DISTRO_FEATURES:remove = "sysvinit"
+    DISTRO_FEATURES:append = " systemd"
+    DISTRO_FEATURES_BACKFILL_CONSIDERED = "sysvinit"
+    VIRTUAL-RUNTIME_init_manager = "systemd"
+    VIRTUAL-RUNTIME_initscripts = "systemd-compat-units"
+    DISTRO_FEATURES:append = " linux_only_audio "
+    ADI_ELFLOADER_AGREE_SLA:adsp-sc598-som-ezkit = "1"
+    ADI_ELFLOADER_AGREE_SLA:adsp-sc598-som-ezlite = "1"
+  optee-workaround: |
+    BBMASK += "meta-arm/meta-arm/recipes-security/optee/"
