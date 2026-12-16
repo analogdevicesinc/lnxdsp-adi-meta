@@ -7,6 +7,7 @@ INHIBIT_SYSROOT_STRIP = "1"
 
 INSANE_SKIP:${PN} += "arch"
 S = "${UNPACKDIR}"
+PACKAGE_ARCH = "${MACHINE_ARCH}"
 
 ECHO_FW_EXT = "ldr"
 ECHO_FW_EXT:adsp-sc846-som-ezkit = "elf"
