@@ -92,7 +92,7 @@ Using U-Boot (rproc)
 An example SHARC image is present within this repository. The SHARC can be
 programmed with this image via U-Boot. You need to store
 ``icap-sharc-alsa_Core1.ldr`` & ``icap-sharc-alsa_Core2.ldr`` (or your own
-image/images) in the TFTP server as demonstrated in :ref:`Setting Up Your Host PC: Configure TFTP Service <host-pc-main-configure-tftp-service>`. Copy
+image/images) in the TFTP server as demonstrated in :ref:`Setting Up Your Host PC: Configure TFTP Service <host-pc-6.x.x-configure-tftp-service>`. Copy
 these using the following command, executed from your build folder:
 
 .. shell::

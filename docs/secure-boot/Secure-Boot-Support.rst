@@ -17,8 +17,6 @@ Available Releases
 
    * - Version
      - Documentation
-   * - **main**
-     - :doc:`Secure Boot Guide for the development version (main) <Secure-Boot-Support-in-main>`
    * - **6.0.0**
      - :doc:`Secure Boot Guide for 6.0.0 <Secure-Boot-Support-in-release-6.0.0>`
    * - **5.1.0**
@@ -41,7 +39,6 @@ Available Releases
    :hidden:
    :titlesonly:
 
-   Secure-Boot-Support-in-main
    Secure-Boot-Support-in-release-6.0.0
    Secure-Boot-Support-in-release-5.1.0
    Secure-Boot-Support-in-release-5.0.1

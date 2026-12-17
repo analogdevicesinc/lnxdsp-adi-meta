@@ -28,19 +28,8 @@ Latest Release
 
    :doc:`Release Landing Page <Linux-for-ADSP‐SC5xx-6.0.0-Landing-Page>` | `Full Release Notes <https://github.com/analogdevicesinc/lnxdsp-adi-meta/releases/tag/6.0.0-rel>`_ | :doc:`Older Releases <Older-Releases>`
 
-Development Version (main)
---------------------------
-
-The ``main`` branch of
-`lnxdsp-adi-meta <https://github.com/analogdevicesinc/lnxdsp-adi-meta>`_ is the
-latest development version of Linux for ADSP-SC5xx, built with
-`kas <https://kas.readthedocs.io>`_. The guides below follow ``main``; for the
-latest tested release, see 6.0.0 above.
-
-:doc:`Development Version Landing Page <Linux-for-ADSP‐SC5xx-main-Landing-Page>` | :doc:`Secure Boot (main) <secure-boot/Secure-Boot-Support-in-main>`
-
-Development Boards
-~~~~~~~~~~~~~~~~~~
+Supported Boards
+~~~~~~~~~~~~~~~~
 
 .. list-table::
    :widths: 30 35 35
@@ -51,26 +40,26 @@ Development Boards
      - Quick Start Guide
    * - **SC846-SOM**
      - Cortex-A55 + Dual SHARC+ @ 1.2GHz
-     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC846-(Linux-for-ADSP‐SC5xx-Processors-main)>`
+     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC846-(Linux-for-ADSP‐SC5xx-Processors-6.0.0)>`
    * - **SC598-SOM**
      - Cortex-A55 + Dual SHARC+ @ 1GHz
-     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC598-(Linux-for-ADSP‐SC5xx-Processors-main)>`
+     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC598-(Linux-for-ADSP‐SC5xx-Processors-6.0.0)>`
    * - **SC594-SOM**
      - Cortex-A5 + Single SHARC+ @ 1GHz
-     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC594-(Linux-for-ADSP‐SC5xx-Processors-main)>`
+     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC594-(Linux-for-ADSP‐SC5xx-Processors-6.0.0)>`
    * - **SC589-MINI**
      - Cortex-A5 + Dual SHARC+ @ 500MHz
-     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC589‐MINI-(Linux-for-ADSP‐SC5xx-Processors-main)>`
+     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC589‐MINI-(Linux-for-ADSP‐SC5xx-Processors-6.0.0)>`
    * - **SC573-EZ-KIT**
      - Cortex-A5 + Single SHARC+ @ 500MHz
-     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC573-(Linux-for-ADSP‐SC5xx-Processors-main)>`
+     - :doc:`Getting Started → <getting-started/Getting-Started-with-ADSP‐SC573-(Linux-for-ADSP‐SC5xx-Processors-6.0.0)>`
 
 Quick Start
 -----------
 
 **Getting Started in 4 Steps**
 
-1. :doc:`Setup your host PC <getting-started/Setting-Up-Your-Host-PC-(Linux-for-ADSP‐SC5xx-Processors-main)>` - Install tools and configure environment
+1. :doc:`Setup your host PC <getting-started/Setting-Up-Your-Host-PC-(Linux-for-ADSP‐SC5xx-Processors-6.x.x)>` - Install tools and configure environment
 2. **Choose your board** - Select from the processor guides above (SC598, SC594, SC589, or SC573)
 3. :doc:`Build and customize <development/Development>` - Use Yocto to create your custom image and develop applications
 4. :doc:`Run examples <examples/Examples>` - Try SHARC-ALSA, USB Audio, and more
@@ -86,7 +75,7 @@ Quick Links
 
 **Essential Documentation**
 
-* **Setup**: :doc:`Setting Up Your Host PC <getting-started/Setting-Up-Your-Host-PC-(Linux-for-ADSP‐SC5xx-Processors-main)>` | :doc:`Boot Sequence <development/Boot-Sequence>`
+* **Setup**: :doc:`Setting Up Your Host PC <getting-started/Setting-Up-Your-Host-PC-(Linux-for-ADSP‐SC5xx-Processors-6.x.x)>` | :doc:`Boot Sequence <development/Boot-Sequence>`
 * **Development**: :doc:`Development Guide <development/Development>` | :doc:`Kernel Development <development/Linux-Kernel-Development>` | :doc:`RPMsg Communication <development/RPMsg>`
 * **Examples**: :doc:`SHARC-ALSA Audio <examples/SHARC‐ALSA-Example>` | :doc:`USB Audio Gadget <examples/USB-Gadget-Audio-Example>`
 * **Support**: :doc:`FAQ <faq/Frequently-Asked-Questions>` | :ez:`Forum <linux-software-drivers>` | `Issues <https://github.com/analogdevicesinc/lnxdsp-adi-meta/issues>`_
@@ -109,7 +98,6 @@ Documentation
    :titlesonly:
 
    Linux for ADSP SC5xx 6.0.0 <Linux-for-ADSP‐SC5xx-6.0.0-Landing-Page>
-   Linux for ADSP SC5xx main <Linux-for-ADSP‐SC5xx-main-Landing-Page>
    Older Releases <Older-Releases>
    Examples <examples/Examples>
    Development <development/Development>
