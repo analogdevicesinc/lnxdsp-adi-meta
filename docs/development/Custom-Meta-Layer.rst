@@ -19,7 +19,7 @@ Prerequisites
 
 A working Yocto build environment is assumed. If you don't have one set up yet,
 follow the
-:doc:`Getting Started guide <../getting-started/Getting-Started-with-ADSP‐SC598-(Linux-for-ADSP‐SC5xx-Processors-main)>`
+:doc:`Getting Started guide <../getting-started/Getting-Started-with-ADSP‐SC598-(Linux-for-ADSP‐SC5xx-Processors-6.0.0)>`
 before continuing.
 
 The examples here use the SC598 SOM EZKit (``adsp-sc598-som-ezkit``). The steps

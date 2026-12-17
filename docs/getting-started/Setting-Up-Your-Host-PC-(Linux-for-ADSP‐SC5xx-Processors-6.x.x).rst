@@ -81,6 +81,8 @@ On the host PC open a terminal and execute the following commands:
    running ``ls -l /dev/ttyUSB*`` twice, once when the serial port of the board
    is plugged in, and once when it isn't.
 
+.. _host-pc-6.x.x-configure-tftp-service:
+
 Configure TFTP Service
 ----------------------
 
