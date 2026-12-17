@@ -43,7 +43,6 @@ Available Releases
    :maxdepth: 1
    :hidden:
 
-   Linux-for-ADSP‐SC5xx-6.0.0-Landing-Page
    Linux-for-ADSP‐SC5xx-5.1.0-Landing-Page
    Linux-for-ADSP‐SC5xx-5.0.1-Landing-Page
    Linux-for-ADSP‐SC5xx-5.0.0-Landing-Page
