@@ -132,17 +132,17 @@ Change the following in your configuration file within the build directory
 {% endif %}{% if crr_rev_select %}   CRR_REV = "<Carrier Revision>"
 {% endif %}
 
-The default configuration is valid for {{ som_revision_default }}. `Guide to
+The default configuration is valid for {{ som_revision_default }}. :ref:`Guide to
 identify SOM and EZKit Carrier revision numbers
-<../faq/Frequently-Asked-Questions.html#how-do-i-identify-my-som-and-carrier-board-revisions>`_
+<faq-identify-som-carrier-revisions>`
 {% else %}
 
 Check the board revision
 ------------------------
 
-The configuration is valid for {{ som_revision_default }}. `Guide to
+The configuration is valid for {{ som_revision_default }}. :ref:`Guide to
 identify SOM and EZKit Carrier revision numbers
-<../faq/Frequently-Asked-Questions.html#how-do-i-identify-my-som-and-carrier-board-revisions>`_
+<faq-identify-som-carrier-revisions>`
 {% endif %}
 {% endif %}
 
@@ -651,8 +651,8 @@ NFS Boot
 --------
 
 In order to boot Linux via NFS, the NFS server should be setup as indicated in
-`Setting Up Your Host PC: Configure NFS Server
-<Setting-Up-Your-Host-PC-(Linux-for-ADSP‐SC5xx-Processors-5.x.x).html#configure-nfs-server>`_.
+:ref:`Setting Up Your Host PC: Configure NFS Server
+<host-pc-5.x.x-configure-nfs-server>`.
 
 The root filesystem should then be copied to ``/romfs``.
 
