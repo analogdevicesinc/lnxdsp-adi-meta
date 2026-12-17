@@ -310,6 +310,8 @@ peripheral. The SHARC core can use Linkport0 exclusively without interference.
 **See also:** :doc:`Configuring System Memory <../development/Configuring-System-Memory-When-Using-Linux-and-SHARC-Applications>`
 for memory partitioning between cores.
 
+.. _faq-identify-som-carrier-revisions:
+
 How do I identify my SOM and Carrier board revisions?
 ------------------------------------------------------
 
