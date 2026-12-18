@@ -527,7 +527,8 @@ configuration:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">DISTROOVERRIDES</span><span class="p">:</span><span class="n">append</span> <span class="o">=</span> <span class="s2">":adi-distro"</span>
 </pre></div>
 </div>
-<p>Alternatively, copy only the bbappends you need into your own layer.</p>
+<p>Alternatively, copy only the bbappends you need into your own layer, and drop
+their <code class="docutils literal notranslate"><span class="pre">:adi-distro</span></code> qualifiers, otherwise they have no effect.</p>
 <p>The <code class="docutils literal notranslate"><span class="pre">adsp-sc5xx-*</span></code> images are evaluation images. They set the root password
 to <code class="docutils literal notranslate"><span class="pre">adi</span></code> and enable the <code class="docutils literal notranslate"><span class="pre">allow-root-login</span></code> image feature, so SSH accepts root logins.
 Use your own image recipe for a production image.</p>

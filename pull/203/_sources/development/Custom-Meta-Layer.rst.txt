@@ -276,7 +276,8 @@ configuration:
 
    DISTROOVERRIDES:append = ":adi-distro"
 
-Alternatively, copy only the bbappends you need into your own layer.
+Alternatively, copy only the bbappends you need into your own layer, and drop
+their ``:adi-distro`` qualifiers, otherwise they have no effect.
 
 The ``adsp-sc5xx-*`` images are evaluation images. They set the root password
 to ``adi`` and enable the ``allow-root-login`` image feature, so SSH accepts root logins.
