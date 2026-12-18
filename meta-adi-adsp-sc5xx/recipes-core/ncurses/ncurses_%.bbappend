@@ -4,4 +4,4 @@
 #
 # Scoped to -staticdev on purpose - see recipes-core/readline for the full
 # explanation of why the package-wide pn- form is the wrong tool here.
-INSANE_SKIP:${PN}-staticdev += "buildpaths"
+INSANE_SKIP:${PN}-staticdev:append:adi-distro = " buildpaths"

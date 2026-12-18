@@ -1,19 +1,16 @@
-SUMMARY = "PTP 1588 clock support"
-DESCRIPTION = "This binary provide PTP 1588 clock support for ADI sc5xx boards"
+FILESEXTRAPATHS:prepend:adi-distro := "${THISDIR}/linuxptp-test:"
 
-FILESEXTRAPATHS:prepend := "${THISDIR}/linuxptp-test:"
-
-SRC_URI += " \
+SRC_URI:append:adi-distro = " \
 	file://0001-Add-linuxptp-adi-patch-for-testptp.patch \
 	file://0002-Fix-compilation-error-if-__GLIBC_PREREQ-is-not-defin.patch \
 "
 
-do_compile:append() {
+do_compile:append:adi-distro() {
 	cd ${S}
 	${CC} ${CFLAGS} ${LDFLAGS} testptp.c -o testptp -lrt
 }
 
-do_install:append() {
+do_install:append:adi-distro() {
 	install -d ${D}/usr/bin
 	install -d ${D}${sysconfdir}
 	install -m 755 ${S}/testptp ${D}/usr/bin/

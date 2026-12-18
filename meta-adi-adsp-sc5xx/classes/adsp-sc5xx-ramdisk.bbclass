@@ -37,6 +37,8 @@ ROOTFS_POSTPROCESS_COMMAND += "rootfs_cleanup"
 PASSWD_ROOT = "\$5\$j9T8zDE13LXUGyc6\$utDvGwFWR.kt/AKwwbHnXC14HJBqbcWwvLoDDLMQrc8"
 EXTRA_USERS_PARAMS = "usermod -d /root -p '${PASSWD_ROOT}' root;"
 
+IMAGE_FEATURES += "allow-root-login"
+
 python __anonymous() {
     count=0
     if bb.utils.contains('DISTRO_FEATURES', 'adi_sharc_alsa_audio', True, False, d):
