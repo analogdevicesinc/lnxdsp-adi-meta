@@ -21,7 +21,7 @@ LINUX_VERSION = "6.18.31"
 PV = "${LINUX_VERSION}+git"
 KERNEL_BRANCH ?= "adsp-${LINUX_VERSION}-y"
 
-SRCREV = "ed9005670afde13ad84c84894a5b986708809f19"
+SRCREV = "9b592bbe86a5035e96c60f4b77ffad458de4484d"
 
 
 SRC_URI:append:adsp-sc573-ezlite = " file://feature/cfg/snd_ezkit.scc"
