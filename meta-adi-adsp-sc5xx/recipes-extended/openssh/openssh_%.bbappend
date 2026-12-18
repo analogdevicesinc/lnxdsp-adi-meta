@@ -1,9 +1,3 @@
-do_patch[postfuncs] += "allow_root"
-allow_root() {
-        sed -i -e 's/^#PermitEmptyPasswords.*/PermitEmptyPasswords yes/' \
-               -e 's/^#PermitRootLogin.*/PermitRootLogin yes/' ${UNPACKDIR}/sshd_config
-}
-
 OPENSSH_HOST_KEY_DIR:adsp-sc5xx = "${localstatedir}/lib/ssh"
 
 inherit adsp-ptest-cleanup
