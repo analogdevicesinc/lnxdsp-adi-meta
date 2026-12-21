@@ -13,6 +13,10 @@ STAGE_2_TARGET_NAME = "u-boot.ldr"
 
 inherit deploy deploy-dep
 
+inherit adsp-sc5xx-compatible
+
+PACKAGE_ARCH = "${MACHINE_ARCH}"
+
 do_compile() {
 	for f in ${STAGE_2_SRC}
 	do

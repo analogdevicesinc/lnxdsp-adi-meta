@@ -49,6 +49,8 @@ IMAGE_INSTALL = " \
 PASSWD_ROOT = "\$5\$j9T8zDE13LXUGyc6\$utDvGwFWR.kt/AKwwbHnXC14HJBqbcWwvLoDDLMQrc8"
 EXTRA_USERS_PARAMS = "usermod -p '${PASSWD_ROOT}' root;"
 
+IMAGE_FEATURES += "allow-root-login"
+
 IMAGE_FSTYPES:append = " tar.xz erofs-lz4hc.ubi ext4"
 
 # The images of the machine's boot media (ADSP_GENIMAGE_TYPES, see

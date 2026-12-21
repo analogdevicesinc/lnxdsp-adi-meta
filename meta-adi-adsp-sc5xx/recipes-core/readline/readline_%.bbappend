@@ -9,4 +9,4 @@
 #
 # Scoped to -staticdev on purpose. The package-wide pn- form would also stop
 # checking -dbg, which is where the genuine LTO path leak was caught.
-INSANE_SKIP:${PN}-staticdev += "buildpaths"
+INSANE_SKIP:${PN}-staticdev:append:adi-distro = " buildpaths"
