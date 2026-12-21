@@ -172,15 +172,14 @@ RPMsg with yocto
 
 .. code-block:: text
 
-   [    2.153877] adi_remoteproc 28240000.sharc: Resource table set, enable rpmsg
-   [    2.168504] mmc0: SDHCI controller on 310c7000.mmc [310c7000.mmc] using ADMA
-   [    2.175711] remoteproc remoteproc0: sharc is available
-   [    2.182065] adi_remoteproc 28a40000.sharc: Resource table set, enable rpmsg
-   [    2.189794] remoteproc remoteproc0: powering up sharc
-   [    2.195336] remoteproc remoteproc0: Booting fw image adi/rpmsg_echo_sharc_core1.ldr, size 32228
-   [    2.212513] remoteproc remoteproc1: sharc is available
-   [    2.220244] remoteproc remoteproc1: powering up sharc
-   [    2.228828] remoteproc remoteproc1: Booting fw image adi/rpmsg_echo_sharc_core2.ldr, size 3222
+   [    2.287157] adi_remoteproc 28240000.sharc: Resource table set, enable rpmsg
+   [    2.294342] remoteproc remoteproc0: sharc is available
+   [    2.299856] remoteproc remoteproc0: powering up sharc
+   [    2.305201] adi_remoteproc 28a40000.sharc: Resource table set, enable rpmsg
+   [    2.312092] remoteproc remoteproc0: Booting fw image adi/rpmsg_echo_sharc_core1.ldr, size 53120
+   [    2.320872] remoteproc remoteproc1: sharc is available
+   [    2.330718] remoteproc remoteproc1: powering up sharc
+   [    2.344852] remoteproc remoteproc1: Booting fw image adi/rpmsg_echo_sharc_core2.ldr, size 53120
 
 .. note::
 
@@ -190,41 +189,94 @@ RPMsg with yocto
 
 .. code-block:: text
 
-   [    2.246718] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x97
-   [    2.253692] virtio_rpmsg_bus virtio0: creating channel sharc-echo-cap addr 0xa1
-   [    2.261025] virtio_rpmsg_bus virtio0: rpmsg host is online
-   [    2.266446] rproc-virtio rproc-virtio.0.auto: registered virtio0 (type 7)
-   [    2.272483] virtio_rpmsg_bus virtio1: rpmsg host is online
-   [    2.272524] virtio_rpmsg_bus virtio1: creating channel sharc-echo addr 0x98
-   [    2.284931] virtio_rpmsg_bus virtio1: creating channel sharc-echo-cap addr 0xa2
-   [    2.292355] rproc-virtio rproc-virtio.1.auto: registered virtio1 (type 7)
-   [    2.298370] remoteproc remoteproc0: remote processor sharc is now up
-   [    2.305218] remoteproc remoteproc1: remote processor sharc is now up
+   [    2.355468] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x120
+   [    2.362579] virtio_rpmsg_bus virtio0: creating channel sharc-echo-cap addr 0x160
+   [    2.369907] virtio_rpmsg_bus virtio0: creating channel sharc-echo addr 0x121
+   [    2.376928] virtio_rpmsg_bus virtio0: creating channel sharc-echo-cap addr 0x161
+   ...
 
 .. note::
 
    These messages indicate that RPMsg has now created channels dynamically with
    the SHARC cores using the virtio framework (establishing shared memory
-   communication).
+   communication). ``virtio0`` is SHARC core 1 and ``virtio1`` is SHARC core
+   2, and ``addr`` is the address of the SHARC endpoint of the channel.
 
-3. Run the following commands to bind an RPMsg device to the rpmsg-char driver:
+3. Find the endpoints of the SHARC firmware.
+
+   The SHARC firmware announces its endpoints when it starts, and their
+   addresses differ between boards and firmware builds, so look them up on
+   the target instead of reusing the addresses shown here. Linux creates a
+   device for each announced channel under ``/sys/bus/rpmsg/devices``, named
+   ``virtio<n>.<channel>.<local address>.<SHARC endpoint>``, with the SHARC
+   endpoint address in decimal:
 
 .. shell::
 
-   $rpmsg-bind-chardev -p virtio0.sharc-echo.-1. -n 1 -e 151 -s 100
-   $rpmsg-bind-chardev -p virtio0.sharc-echo-cap.-1. -n 1 -e 352 -s 101
-   $rpmsg-bind-chardev -p virtio1.sharc-echo.-1. -n 1 -e 320 -s 102
-   $rpmsg-bind-chardev -p virtio1.sharc-echo-cap.-1. -n 1 -e 384 -s 103
+   $ls /sys/bus/rpmsg/devices | grep sharc-echo
+    virtio0.sharc-echo-cap.-1.352
+    ...
+    virtio0.sharc-echo.-1.288
+    ...
+    virtio1.sharc-echo-cap.-1.384
+    ...
+    virtio1.sharc-echo.-1.320
+    ...
 
-4. Test the mechanism with an echo example
+Each core can announce several endpoints for a channel; any of them can be
+used. The ADSP-SC598 example firmware above announces 32 of each, for example
+``virtio0.sharc-echo.-1.288`` to ``virtio0.sharc-echo.-1.319``. The same
+address is in the ``dst`` file of the device, in hexadecimal:
+
+.. shell::
+
+   $cat /sys/bus/rpmsg/devices/virtio0.sharc-echo.-1.288/dst
+    0x120
+
+4. Bind the endpoint to the RPMsg char driver, which creates a ``/dev/rpmsg<n>``
+   device for it, and find which device was created from the ``rpmsg``
+   directory of the endpoint:
+
+.. shell::
+
+   $dev=virtio0.sharc-echo.-1.288
+   $echo rpmsg_chrdev > /sys/bus/rpmsg/devices/$dev/driver_override
+   $echo $dev > /sys/bus/rpmsg/drivers/rpmsg_chrdev/bind
+   $ls /sys/bus/rpmsg/devices/$dev/rpmsg
+    rpmsg0
+
+.. note::
+
+   ``rpmsg-bind-chardev -p virtio0.sharc-echo.-1. -n 1 -e 288 -s 100`` binds
+   the endpoint the same way, where ``-e`` is the SHARC endpoint. With this
+   kernel it also prints ``Can't find rpmsg_ctrl for virtio0.sharc-echo.-1.288``
+   and ignores ``-s``, but the ``/dev/rpmsg<n>`` device is still created. The
+   ``<n>`` numbers are given out in the order the endpoints are bound, so
+   always check the ``rpmsg`` directory rather than assuming one.
+
+5. Test the mechanism with an echo example, sending the message to the device
+   of the endpoint. Repeat the binding for the ``sharc-echo-cap`` channel and
+   for ``virtio1`` to test the capitalized echo and the second core.
 
 .. shell::
 
    $echo hello | rpmsg-xmit -n 5 /dev/rpmsg0
     hello => echo from Core1
-   $echo hello | rpmsg-xmit -n 5 /dev/rpmsg1
+
+``test_rpmsg_echo.sh``, installed with the echo example, does all of the above:
+it finds the lowest ``sharc-echo`` and ``sharc-echo-cap`` endpoint of each
+core, binds it, and sends it a message:
+
+.. shell::
+
+   $test_rpmsg_echo.sh hello
+    virtio0.sharc-echo.-1.288 (SHARC endpoint 288, /dev/rpmsg0):
+    hello => echo from Core1
+    virtio0.sharc-echo-cap.-1.352 (SHARC endpoint 352, /dev/rpmsg1):
     HELLO => capitalized echo from Core1
-   $echo hello | rpmsg-xmit -n 5 /dev/rpmsg2
+    virtio1.sharc-echo.-1.320 (SHARC endpoint 320, /dev/rpmsg2):
     hello => echo from Core2
-   $echo hello | rpmsg-xmit -n 5 /dev/rpmsg3
+    virtio1.sharc-echo-cap.-1.384 (SHARC endpoint 384, /dev/rpmsg3):
     HELLO => capitalized echo from Core2
+
+It prints ``no reply`` for an endpoint that doesn't answer within 2 seconds.

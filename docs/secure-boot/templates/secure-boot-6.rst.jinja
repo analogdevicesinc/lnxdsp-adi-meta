@@ -720,33 +720,41 @@ After running the ``modprobe`` command, you should see output similar to below:
 The SHARC cores are now up, and running the signed firmware images.
 
 In order to communicate with the cores, we must first bind some RPMsg
-endpoints:
+endpoints. The endpoint addresses are announced by the SHARC firmware, and
+differ between boards and firmware builds, so find them on the target. Each
+announced channel is a device in ``/sys/bus/rpmsg/devices`` named
+``virtio<n>.<channel>.<local address>.<SHARC endpoint>``, where ``virtio0`` is
+SHARC core 1 and ``virtio1`` SHARC core 2:
 
 
 .. shell::
 
-   $rpmsg-bind-chardev -p virtio0.sharc-echo.-1. -n 1 -e 151 -s 50
-   $rpmsg-bind-chardev -p virtio0.sharc-echo-cap.-1. -n 1 -e 161 -s 61
-   $rpmsg-bind-chardev -p virtio1.sharc-echo.-1. -n 1 -e 152 -s 51
-   $rpmsg-bind-chardev -p virtio1.sharc-echo-cap.-1. -n 1 -e 162 -s 62
+   $ls /sys/bus/rpmsg/devices | grep sharc-echo
+
+
+See :doc:`Testing RPMsg <../development/RPMsg>` for how to bind an endpoint
+and find the ``/dev/rpmsg<n>`` device that is created for it.
 
 
 Communicating with the SHARC Cores
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 
-Finally, we can  communicate with the SHARC cores. For example:
+Finally, we can communicate with the SHARC cores. ``test_rpmsg_echo.sh`` binds
+the first ``sharc-echo`` and ``sharc-echo-cap`` endpoint of each core and
+sends it a message. For example:
 
 
 .. shell::
 
-   $echo hello | rpmsg-xmit -n 5 /dev/rpmsg0
+   $test_rpmsg_echo.sh hello
+   virtio0.sharc-echo.-1.288 (SHARC endpoint 288, /dev/rpmsg0):
    hello => echo from Core1
-   $echo hello | rpmsg-xmit -n 5 /dev/rpmsg1
+   virtio0.sharc-echo-cap.-1.352 (SHARC endpoint 352, /dev/rpmsg1):
    HELLO => capitalized echo from Core1
-   $echo hello | rpmsg-xmit -n 5 /dev/rpmsg2
+   virtio1.sharc-echo.-1.320 (SHARC endpoint 320, /dev/rpmsg2):
    hello => echo from Core2
-   $echo hello | rpmsg-xmit -n 5 /dev/rpmsg3
+   virtio1.sharc-echo-cap.-1.384 (SHARC endpoint 384, /dev/rpmsg3):
    HELLO => capitalized echo from Core2
 
 
