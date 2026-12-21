@@ -106,6 +106,8 @@ Install and configure.
    $sudo chmod 777 /tftpboot
    $sudo systemctl restart tftpd-hpa
 
+.. _host-pc-3.1.2-configure-nfs-server:
+
 Configure NFS Server
 --------------------
 

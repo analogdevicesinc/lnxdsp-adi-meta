@@ -8,8 +8,8 @@
 
     <title>Creating a Custom Meta Layer &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
-    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=081d7bdb" />
+    <script async="async" src="../../_static/app.umd.js?v=6d6e615b"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -210,7 +210,6 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../../examples/SHARC‐ALSA-Example/">SHARC-ALSA Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/USB-Gadget-Audio-Example/">USB Gadget Audio Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/The-Kitchen-Sink/">The Kitchen Sink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../examples/U-Boot-Falcon-Mode-Example/">U-Boot Falcon Mode Example</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5" checked=""/><div class="collapse"><a class="reference internal" href="../Development/">Development</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul class="current">
@@ -281,7 +280,7 @@ system, and walks through a simple recipe to confirm everything is working.</p>
 <h2>Prerequisites<a class="headerlink" href="#prerequisites" title="Link to this heading"></a></h2>
 <p>A working Yocto build environment is assumed. If you don’t have one set up yet,
 follow the
-<a class="reference internal" href="../../getting-started/Getting-Started-with-ADSP‐SC598-(Linux-for-ADSP‐SC5xx-Processors-5.0.1)/"><span class="doc">Getting Started guide</span></a>
+<a class="reference internal" href="../../getting-started/Getting-Started-with-ADSP‐SC598-(Linux-for-ADSP‐SC5xx-Processors-main)/"><span class="doc">Getting Started guide</span></a>
 before continuing.</p>
 <p>The examples here use the SC598 SOM EZKit (<code class="docutils literal notranslate"><span class="pre">adsp-sc598-som-ezkit</span></code>). The steps
 are identical for any other supported board.</p>
@@ -304,11 +303,11 @@ are identical for any other supported board.</p>
 <div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~/adsp-sc598-som-ezkit-yocto-build$
 </pre></div>
 </div>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">KAS_MACHINE</span><span class="o">=</span>adsp-sc598-som-ezkit<span class="w"> </span>kas<span class="w"> </span>shell<span class="w"> </span>config/kas/releases/release-5.0.1.yml
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">KAS_MACHINE</span><span class="o">=</span>adsp-sc598-som-ezkit<span class="w"> </span>kas<span class="w"> </span>shell<span class="w"> </span>config/kas/adsp-sc5xx.yml
 </pre></div>
 </div>
-<div class="clear-left"></div></div></div><p>The shell starts in <code class="docutils literal notranslate"><span class="pre">build/</span></code>. Create the layer in the
-<code class="docutils literal notranslate"><span class="pre">sources</span></code> directory alongside the other layers:</p>
+<div class="clear-left"></div></div></div><p>The shell starts in <code class="docutils literal notranslate"><span class="pre">build/</span></code>. Create the layer in a new <code class="docutils literal notranslate"><span class="pre">sources</span></code>
+directory of the workspace:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
@@ -348,12 +347,17 @@ started.</p>
 </div>
 <div class="clear-left"></div></div></div><p><code class="docutils literal notranslate"><span class="pre">meta-custom</span></code> should appear in the list alongside the existing layers.</p>
 <p>kas regenerates <code class="docutils literal notranslate"><span class="pre">bblayers.conf</span></code>. To retain the layer in subsequent sessions,
-exit the kas shell and create <code class="docutils literal notranslate"><span class="pre">custom.yml</span></code> in the workspace:</p>
+exit the kas shell and create <code class="docutils literal notranslate"><span class="pre">custom.yml</span></code> in the workspace. The
+<code class="docutils literal notranslate"><span class="pre">meta-adi</span></code> entry points kas at the <code class="docutils literal notranslate"><span class="pre">config</span></code> checkout, because
+<code class="docutils literal notranslate"><span class="pre">kas/adsp-sc5xx.yml</span></code> otherwise takes <code class="docutils literal notranslate"><span class="pre">meta-adi</span></code> to be the directory of the
+top-level configuration file, which is now the workspace:</p>
 <div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">header</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">version</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">14</span>
 <span class="w">  </span><span class="nt">includes</span><span class="p">:</span>
-<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">config/kas/releases/release-5.0.1.yml</span>
+<span class="w">    </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">config/kas/adsp-sc5xx.yml</span>
 <span class="nt">repos</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">meta-adi</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">config</span>
 <span class="w">  </span><span class="nt">meta-custom</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">path</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">sources/meta-custom</span>
 <span class="w">    </span><span class="nt">layers</span><span class="p">:</span>
@@ -393,11 +397,11 @@ LIC_FILES_CHKSUM = "file://${COMMON_LICENSE_DIR}/MIT;md5=0835ade698e0bcf8506ecda
 
 SRC_URI = "file://hello-adi.sh"
 
-S = "${WORKDIR}"
+S = "${UNPACKDIR}"
 
 do_install() {
     install -d ${D}${bindir}
-    install -m 0755 ${WORKDIR}/hello-adi.sh ${D}${bindir}/hello-adi
+    install -m 0755 ${S}/hello-adi.sh ${D}${bindir}/hello-adi
 }
 </pre></div>
 </div>
@@ -449,8 +453,19 @@ under your own version control.</p>
 <p>The kernel source is available inside the Yocto build tree after the first
 build, or can be cloned separately as described in <a class="reference internal" href="../Linux-Kernel-Development/"><span class="doc">Linux Kernel
 Development</span></a>. Make your change, commit it, then
-generate a patch file with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">format-patch</span></code>:</p>
+generate a patch file with <code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">format-patch</span></code>. The ADI distros treat a patch
+without an <code class="docutils literal notranslate"><span class="pre">Upstream-Status</span></code> tag as a fatal QA error (<code class="docutils literal notranslate"><span class="pre">Missing</span>
+<span class="pre">Upstream-Status</span> <span class="pre">in</span> <span class="pre">patch</span></code>), so add one to the commit message;
+<code class="docutils literal notranslate"><span class="pre">Inappropriate</span> <span class="pre">[product</span> <span class="pre">specific]</span></code> suits a change that won’t be sent
+upstream:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>commit<span class="w"> </span>-a<span class="w"> </span>-m<span class="w"> </span><span class="s2">"init: add custom build tag"</span><span class="w"> </span><span class="se">\</span>
+<span class="w">   </span>-m<span class="w"> </span><span class="s2">"Upstream-Status: Inappropriate [product specific]"</span>
+</pre></div>
+</div>
+<div class="clear-left"></div></div><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
 </pre></div>
 </div>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>format-patch<span class="w"> </span>-1<span class="w"> </span>-o<span class="w"> </span>~/my-patches/
@@ -468,6 +483,7 @@ From: Your Name &lt;your.name@example.com&gt;
 Date: Mon, 01 Jan 2024 00:00:00 +0000
 Subject: [PATCH] init: add custom build tag
 
+Upstream-Status: Inappropriate [product specific]
 ---
  init/main.c | 1 +
  1 file changed, 1 insertion(+)

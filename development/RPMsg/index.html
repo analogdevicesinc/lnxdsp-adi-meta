@@ -8,8 +8,8 @@
 
     <title>RPMsg &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
-    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=081d7bdb" />
+    <script async="async" src="../../_static/app.umd.js?v=6d6e615b"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
@@ -216,7 +216,6 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../../examples/SHARC‐ALSA-Example/">SHARC-ALSA Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/USB-Gadget-Audio-Example/">USB Gadget Audio Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../../examples/The-Kitchen-Sink/">The Kitchen Sink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../../examples/U-Boot-Falcon-Mode-Example/">U-Boot Falcon Mode Example</a></li>
 </ul>
 </li>
 <li class="toctree-l1 current"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5" checked=""/><div class="collapse"><a class="reference internal" href="../Development/">Development</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul class="current">
@@ -294,7 +293,7 @@ cores and receive results back—all through standardized RPMsg channels.</p>
 </ul>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>This guide provides an introduction to RPMsg concepts and basic testing. For deeper implementation details, refer to the specific project documentation for <a class="icon link reference external" href="https://docs.kernel.org/staging/rpmsg.html" target="_blank">Linux RPMsg driver</a>, <a class="icon link reference external" href="https://www.openampproject.org/" target="_blank">OpenAMP</a>, or <a class="icon link reference external" href="https://github.com/analogdevicesinc/rpmsg-lite" target="_blank">RPMsg-Lite</a>.</p>
+<p>This guide provides an introduction to RPMsg concepts and basic testing. For deeper implementation details, refer to the specific project documentation for <a class="icon link reference external" href="https://docs.kernel.org/staging/rpmsg.html" target="_blank">Linux RPMsg driver</a>, <a class="icon link reference external" href="https://www.openampproject.org/" target="_blank">OpenAMP</a>, or <a class="icon git reference external" href="https://github.com/analogdevicesinc/rpmsg-lite" target="_blank">RPMsg-Lite</a>.</p>
 </div>
 </section>
 <section id="what-is-rpmsg">
@@ -315,7 +314,7 @@ the memory provided to the system (L2 and L3).</p>
 and the cortex-A55. Both sides will require clients to handle RPMsg related
 activity. For the Arm processor, since it is running Linux, the kernel includes
 support for RPMsg via a <a class="icon link reference external" href="https://docs.kernel.org/staging/rpmsg.html" target="_blank">dedicated driver</a>.</p>
-<p>The latter, however, is currently assumed to be running bare-metal applications/RTOS only. Due to this, a lightweight, bare-metal library called <a class="icon link reference external" href="https://github.com/analogdevicesinc/rpmsg-lite.git" target="_blank">rpmsg-lite</a> is utilized. It implements a subset of features from Linux’s RPMsg implementation to allow devices such as small MCUs to utilize this framework.</p>
+<p>The latter, however, is currently assumed to be running bare-metal applications/RTOS only. Due to this, a lightweight, bare-metal library called <a class="icon git reference external" href="https://github.com/analogdevicesinc/rpmsg-lite.git" target="_blank">rpmsg-lite</a> is utilized. It implements a subset of features from Linux’s RPMsg implementation to allow devices such as small MCUs to utilize this framework.</p>
 <p>Although RPMsg-based communication is possible between any combination of
 processors (Arm-SHARC/SHARC-SHARC), the following is discussed with respect to
 Arm-SHARC interactions.</p>
@@ -402,7 +401,7 @@ understanding.</p>
 <p>Testing can be conducted via following methods:</p>
 <ol class="arabic simple">
 <li><p>Include relevant packages in your Yocto distribution</p></li>
-<li><p>Build from scratch using the RPMsg guides listed in the <a class="icon link reference external" href="https://github.com/analogdevicesinc/rpmsg-utils" target="_blank">rpmsg-utils</a> and <a class="icon link reference external" href="https://github.com/analogdevicesinc/rpmsg-examples" target="_blank">rpmsg-examples</a> repositories.</p></li>
+<li><p>Build from scratch using the RPMsg guides listed in the <a class="icon git reference external" href="https://github.com/analogdevicesinc/rpmsg-utils" target="_blank">rpmsg-utils</a> and <a class="icon git reference external" href="https://github.com/analogdevicesinc/rpmsg-examples" target="_blank">rpmsg-examples</a> repositories.</p></li>
 </ol>
 <p>Since this is an introductory guide, it will only document the former approach.
 For a more in-depth usage, it is encouraged for the user to refer to the

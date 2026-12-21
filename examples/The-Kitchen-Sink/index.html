@@ -8,12 +8,12 @@
 
     <title>The Kitchen Sink &#8212; ADSP Processors  documentation</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=8e8a900e" />
-    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=ee5f9556" />
-    <script async="async" src="../../_static/app.umd.js?v=caf7608a"></script>
+    <link rel="stylesheet" type="text/css" href="../../_static/app.min.css?v=081d7bdb" />
+    <script async="async" src="../../_static/app.umd.js?v=6d6e615b"></script>
     <link rel="icon" href="../../_static/icon.svg"/>
     <link rel="index" title="Index" href="../../genindex/" />
     <link rel="search" title="Search" href="../../search/" />
-    <link rel="next" title="U-Boot Falcon Mode Example" href="../U-Boot-Falcon-Mode-Example/" />
+    <link rel="next" title="Development" href="../../development/Development/" />
     <link rel="prev" title="USB Gadget Audio Example" href="../USB-Gadget-Audio-Example/" />
    
   
@@ -206,7 +206,6 @@ Content on this topic
 <li class="toctree-l2"><a class="reference internal" href="../SHARC‐ALSA-Example/">SHARC-ALSA Example</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../USB-Gadget-Audio-Example/">USB Gadget Audio Example</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">The Kitchen Sink</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../U-Boot-Falcon-Mode-Example/">U-Boot Falcon Mode Example</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><input class="toctree-collapse" type="checkbox" name="toctree-collapse-5" id="toctree-collapse-5"/><div class="collapse"><a class="reference internal" href="../../development/Development/">Development</a><label for="toctree-collapse-5"><div class="icon"></div></label></div><ul>
@@ -315,7 +314,7 @@ available due to image size).</p>
 details about the current Linux Distribution and hardware specifications of the
 machine. The support is however not maintained for Yocto. Since we are working
 in an open source environment however, we
-can add our <a class="icon link reference external" href="https://github.com/analogdevicesinc/lnxdsp-adi-meta/blob/glencos%2Bjupyter/meta-adi-adsp-sc5xx/recipes-adi/neofetch/neofetch.bb" target="_blank">own instructions for Yocto</a> to include it.</p>
+can add our <a class="icon git reference external" href="https://github.com/analogdevicesinc/lnxdsp-adi-meta/blob/glencos%2Bjupyter/meta-adi-adsp-sc5xx/recipes-adi/neofetch/neofetch.bb" target="_blank">own instructions for Yocto</a> to include it.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>        Analog Devices Yocto Distribution
                  www.analog.com
               www.yoctoproject.org
@@ -356,8 +355,8 @@ root@adsp-sc598-som-ezkit:~#
 </section>
 <section id="pyrpmsg">
 <h2>PyRPMsg<a class="headerlink" href="#pyrpmsg" title="Link to this heading"></a></h2>
-<p>This is a simple python library written from scratch that exhibits the Linux RPMsg interface as an interact-able shell, allowing fast prototyping/testing for SHARC firmware. Similar to Neofetch, there is no support for this package since it is something completely custom and as a result, we have added <a class="icon link reference external" href="https://github.com/analogdevicesinc/lnxdsp-adi-meta/tree/glencos%2Bjupyter/meta-adi-adsp-sc5xx/recipes-adi/python3-pyrpmsg" target="_blank">support for it</a>.</p>
-<p>Usage instructions can be found <a class="icon link reference external" href="https://github.com/analogdevicesinc/lnxdsp-adi-meta/tree/glencos%2Bjupyter/meta-adi-adsp-sc5xx/recipes-adi/python3-pyrpmsg/python3-pyrpmsg/source" target="_blank">here</a>.</p>
+<p>This is a simple python library written from scratch that exhibits the Linux RPMsg interface as an interact-able shell, allowing fast prototyping/testing for SHARC firmware. Similar to Neofetch, there is no support for this package since it is something completely custom and as a result, we have added <a class="icon git reference external" href="https://github.com/analogdevicesinc/lnxdsp-adi-meta/tree/glencos%2Bjupyter/meta-adi-adsp-sc5xx/recipes-adi/python3-pyrpmsg" target="_blank">support for it</a>.</p>
+<p>Usage instructions can be found <a class="icon git reference external" href="https://github.com/analogdevicesinc/lnxdsp-adi-meta/tree/glencos%2Bjupyter/meta-adi-adsp-sc5xx/recipes-adi/python3-pyrpmsg/python3-pyrpmsg/source" target="_blank">here</a>.</p>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>This is NOT maintained and should ONLY be used for evaluation purposes. It
@@ -370,7 +369,7 @@ meta layer</p>
 <p>This is the de facto interactive python notebook and is a complex piece of
 software. Getting such functionality enabled, out of the box, with custom bare
 metal software would incur significant costs.</p>
-<p>Since this package is available for Linux (like several other larger projects) and support is maintained for Yocto by <a class="icon link reference external" href="https://github.com/Xilinx/meta-jupyter" target="_blank">Xilinx</a>, we have the option to supplement our build with it via <a class="icon link reference external" href="https://github.com/analogdevicesinc/lnxdsp-adi-meta/blob/glencos%2Bjupyter/meta-adi-adsp-sc5xx/recipes-adi/images/adsp-sc5xx-kitchen-sink.bb" target="_blank">a few changes</a>.</p>
+<p>Since this package is available for Linux (like several other larger projects) and support is maintained for Yocto by <a class="icon git reference external" href="https://github.com/Xilinx/meta-jupyter" target="_blank">Xilinx</a>, we have the option to supplement our build with it via <a class="icon git reference external" href="https://github.com/analogdevicesinc/lnxdsp-adi-meta/blob/glencos%2Bjupyter/meta-adi-adsp-sc5xx/recipes-adi/images/adsp-sc5xx-kitchen-sink.bb" target="_blank">a few changes</a>.</p>
 <p>You can connect to the jupyter-lab using port forwarding. On your local
 machine, run the following to connect to the board via SSH:</p>
 <div class="code-shell"><div><div class="no-select float-left highlight-default notranslate"><div class="highlight"><pre><span></span>~$
@@ -425,7 +424,7 @@ the port forwarding via multiple SSH sessions.</p>
               <div class="related">
                 &nbsp;
     <a href="../USB-Gadget-Audio-Example/" title="Previous document (Alt+Shift+LeftArrow)" class="prev">USB Gadget Audio Example</a>
-    <a href="../U-Boot-Falcon-Mode-Example/" title="Next document (Alt+Shift+RightArrow)" class="next">U-Boot Falcon Mode Example</a>
+    <a href="../../development/Development/" title="Next document (Alt+Shift+RightArrow)" class="next">Development</a>
               </div>
           
         </div>
